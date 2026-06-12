@@ -18,6 +18,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appTitle => 'GPXR - editor GPX tras';
 
   @override
+  String get chartNoElevationData => 'Žádná výšková data';
+
+  @override
   String get climbAvgGradeTooltip => 'Prům. sklon';
 
   @override
@@ -190,6 +193,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dialogRemoveTrackTitle => 'Odebrat trasu?';
 
   @override
+  String get dialogRenameTrackTitle => 'Přejmenovat trasu';
+
+  @override
   String get dialogRouteNameHint => 'Zadejte název trasy';
 
   @override
@@ -249,6 +255,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get drawerSectionRoute => 'Trasa';
+
+  @override
+  String get drawerSectionWaypoints => 'Body';
 
   @override
   String errorExportFailed(String error) {
@@ -397,6 +406,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mapAddByKm => 'podle km';
 
   @override
+  String get mapFinishTooltip => 'Cíl';
+
+  @override
   String get mapFitToRoute => 'Zobrazit celou trasu';
 
   @override
@@ -427,6 +439,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mapRouteColor => 'Barva trasy';
 
   @override
+  String get mapStartTooltip => 'Start';
+
+  @override
   String get mapStyleTooltip => 'Mapový podklad';
 
   @override
@@ -440,10 +455,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'Najetím myší nebo tažením po grafu zobrazíte detaily';
 
   @override
-  String get profileNoDistancePlaceholder => '— km';
-
-  @override
-  String get profileNoElevationPlaceholder => '— m';
+  String get profileNoTrackLoaded => 'Není načtena žádná trasa';
 
   @override
   String get profileNoTrackPoints => 'Žádné body trasy';
@@ -486,6 +498,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get splitNoWaypointsTitle => 'Žádné body';
 
   @override
+  String get statWaypointsTooltip => 'Body';
+
+  @override
   String get tabClimbs => 'Stoupání';
 
   @override
@@ -511,13 +526,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get toolbarCheckTrackPts => 'Body trasy';
 
   @override
+  String get toolbarCheckWaypoints => 'Body';
+
+  @override
   String get toolbarMenuTooltip => 'Nabídka';
 
   @override
   String get toolbarModeAddPoint => 'Přidat bod trasy';
 
   @override
-  String get toolbarModeDelete => 'Smazat';
+  String get toolbarModeAddWaypoint => 'Přidat zastávku';
+
+  @override
+  String get toolbarModeDelete => 'Mazání';
 
   @override
   String get toolbarModeView => 'Prohlížení';
@@ -540,6 +561,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get trackChangeColorTooltip => 'Změnit barvu';
+
+  @override
+  String trackDefaultName(int number) {
+    return 'Trasa $number';
+  }
 
   @override
   String get trackDistanceTooltip => 'Vzdálenost';
@@ -738,6 +764,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get wptDistanceLabel => 'Vzdálenost (km)';
+
+  @override
+  String get wptEditTooltip => 'Upravit bod';
 
   @override
   String get wptEmptyHint =>

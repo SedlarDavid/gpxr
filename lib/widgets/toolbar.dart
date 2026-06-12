@@ -126,7 +126,7 @@ class Toolbar extends StatelessWidget {
             smallGap,
             _ToolbarToggle(
               icon: Icons.add_location_rounded,
-              label: l10n.dialogAddWaypointTitle,
+              label: l10n.toolbarModeAddWaypoint,
               isActive: provider.editMode == EditMode.addWaypoint,
               onTap: provider.hasData
                   ? () => provider.setEditMode(EditMode.addWaypoint)
@@ -158,7 +158,7 @@ class Toolbar extends StatelessWidget {
               const SizedBox(width: 12),
               _ToolbarCheck(
                 icon: Icons.flag_rounded,
-                label: l10n.tabWaypoints,
+                label: l10n.toolbarCheckWaypoints,
                 isChecked: provider.showWaypoints,
                 onTap: provider.toggleWaypoints,
                 compact: compact,
@@ -341,7 +341,7 @@ class GpxDrawer extends StatelessWidget {
                                 run((ctx) => _exportTcxFile(ctx, provider)),
                           ),
                           const SizedBox(height: 8),
-                          _DrawerSection(label: l10n.tabWaypoints),
+                          _DrawerSection(label: l10n.drawerSectionWaypoints),
                           _DrawerItem(
                             icon: Icons.straighten_rounded,
                             label: l10n.drawerAddByKm,

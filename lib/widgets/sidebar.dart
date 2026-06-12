@@ -313,7 +313,7 @@ class _RouteStats extends StatelessWidget {
                   _StatChip(
                     icon: Icons.flag_rounded,
                     label: l10n.wptCount(data.waypoints.length),
-                    tooltip: l10n.tabWaypoints,
+                    tooltip: l10n.statWaypointsTooltip,
                   ),
                 ],
               ),
@@ -568,7 +568,7 @@ class _TrackTile extends StatelessWidget {
     final l10n = context.l10n;
     final provider = context.read<GpxProvider>();
     final displayName = (track.name == null || track.name!.trim().isEmpty)
-        ? 'Track ${index + 1}'
+        ? l10n.trackDefaultName(index + 1)
         : track.name!.trim();
     final dim = visible ? 1.0 : 0.45;
 
@@ -770,7 +770,7 @@ class _TrackTile extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          l10n.trackRenameTooltip,
+          l10n.dialogRenameTrackTitle,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         content: TextField(
@@ -1511,7 +1511,7 @@ class _WaypointTile extends StatelessWidget {
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-              tooltip: l10n.dialogEditWaypointTitle,
+              tooltip: l10n.wptEditTooltip,
             ),
             IconButton(
               icon: const Icon(Icons.close_rounded, size: 14),

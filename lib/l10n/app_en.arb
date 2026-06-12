@@ -12,6 +12,10 @@
   "@appTitle": {
     "description": "browser tab title"
   },
+  "chartNoElevationData": "No elevation data",
+  "@chartNoElevationData": {
+    "description": "elevation profile chart empty-state when the track has points but no elevation values"
+  },
   "climbAvgGradeTooltip": "Average grade",
   "@climbAvgGradeTooltip": {
     "description": "tooltip on average grade stat in climb tile"
@@ -264,6 +268,10 @@
   "@dialogRemoveTrackTitle": {
     "description": "confirm dialog title: remove track"
   },
+  "dialogRenameTrackTitle": "Rename track",
+  "@dialogRenameTrackTitle": {
+    "description": "rename-track dialog title (own key, distinct from trackRenameTooltip on the edit icon)"
+  },
   "dialogRouteNameHint": "Enter route name",
   "@dialogRouteNameHint": {
     "description": "TextField hintText in route name dialog"
@@ -343,6 +351,10 @@
   "drawerSectionRoute": "Route",
   "@drawerSectionRoute": {
     "description": "drawer section header; rendered uppercased at line 404"
+  },
+  "drawerSectionWaypoints": "Waypoints",
+  "@drawerSectionWaypoints": {
+    "description": "drawer section header above the waypoint actions"
   },
   "errorExportFailed": "Failed to export: {error}",
   "@errorExportFailed": {
@@ -532,6 +544,10 @@
   "@mapAddByKm": {
     "description": "Small pill button inside the edit-mode banner (add-waypoint mode); opens the add-waypoint-by-distance dialog"
   },
+  "mapFinishTooltip": "Finish",
+  "@mapFinishTooltip": {
+    "description": "tooltip on the red finish badge at the route end on the map"
+  },
   "mapFitToRoute": "Fit to route",
   "@mapFitToRoute": {
     "description": "Tooltip on the fit-screen map control button (bottom right)"
@@ -572,6 +588,10 @@
   "@mapRouteColor": {
     "description": "PopupMenuButton tooltip (1166) and disabled menu header item (1176) of the route color picker — single key reused"
   },
+  "mapStartTooltip": "Start",
+  "@mapStartTooltip": {
+    "description": "tooltip on the green start badge at the route start on the map"
+  },
   "mapStyleTooltip": "Map style",
   "@mapStyleTooltip": {
     "description": "PopupMenuButton tooltip on the map layer switcher button"
@@ -588,13 +608,9 @@
   "@profileHoverHint": {
     "description": "Right-aligned hint text in the hover readout strip below the chart."
   },
-  "profileNoDistancePlaceholder": "— km",
-  "@profileNoDistancePlaceholder": {
-    "description": "Hover readout strip below the chart: distance slot when nothing is hovered (em dash + unit). Identical in Czech; keyed s"
-  },
-  "profileNoElevationPlaceholder": "— m",
-  "@profileNoElevationPlaceholder": {
-    "description": "Hover readout strip: elevation slot when nothing is hovered or elevation is missing. Identical in Czech."
+  "profileNoTrackLoaded": "No route loaded",
+  "@profileNoTrackLoaded": {
+    "description": "profile detail defensive empty-state body when opened without data"
   },
   "profileNoTrackPoints": "No track points",
   "@profileNoTrackPoints": {
@@ -650,6 +666,10 @@
   "@splitNoWaypointsTitle": {
     "description": "Splits tab empty-state title (no data / no waypoints branches)"
   },
+  "statWaypointsTooltip": "Waypoints",
+  "@statWaypointsTooltip": {
+    "description": "tooltip on the waypoint-count stat chip in the sidebar header"
+  },
   "tabClimbs": "Climbs",
   "@tabClimbs": {
     "description": "sidebar tab title"
@@ -682,6 +702,10 @@
   "@toolbarCheckTrackPts": {
     "description": "visibility checkbox label in toolbar (abbreviated); also interpolated into the Show/Hide tooltip at line 1257"
   },
+  "toolbarCheckWaypoints": "Waypoints",
+  "@toolbarCheckWaypoints": {
+    "description": "toolbar visibility checkbox label for waypoints; composed into toolbarTooltipShow/Hide"
+  },
   "toolbarMenuTooltip": "Menu",
   "@toolbarMenuTooltip": {
     "description": "tooltip on hamburger IconButton that opens the drawer"
@@ -689,6 +713,10 @@
   "toolbarModeAddPoint": "Add Point",
   "@toolbarModeAddPoint": {
     "description": "edit-mode toggle label (adds a track point); also used as tooltip via _ToolbarToggle line 1089"
+  },
+  "toolbarModeAddWaypoint": "Add Waypoint",
+  "@toolbarModeAddWaypoint": {
+    "description": "edit-mode toggle label (add-waypoint mode); also used as tooltip via _ToolbarToggle"
   },
   "toolbarModeDelete": "Delete",
   "@toolbarModeDelete": {
@@ -729,6 +757,16 @@
   "trackChangeColorTooltip": "Change color",
   "@trackChangeColorTooltip": {
     "description": "tooltip on track color swatch button"
+  },
+  "trackDefaultName": "Track {number}",
+  "@trackDefaultName": {
+    "description": "fallback display name for an unnamed track; also seeds the rename dialog, so it may end up as the track name in exported GPX (freeform user data, never parsed)",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
   "trackDistanceTooltip": "Distance",
   "@trackDistanceTooltip": {
@@ -971,6 +1009,10 @@
   "wptDistanceLabel": "Distance (km)",
   "@wptDistanceLabel": {
     "description": "TextField labelText in edit waypoint dialog"
+  },
+  "wptEditTooltip": "Edit Waypoint",
+  "@wptEditTooltip": {
+    "description": "tooltip on the edit icon in a waypoint tile (distinct from dialogEditWaypointTitle)"
   },
   "wptEmptyHint": "Add stops like aid stations, summits, or water sources",
   "@wptEmptyHint": {

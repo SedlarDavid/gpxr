@@ -58,7 +58,7 @@ class _ProfileDetailViewState extends State<ProfileDetailView>
           // crashing on null.
           return Scaffold(
             appBar: AppBar(title: Text(l10n.profileTitle)),
-            body: Center(child: Text(l10n.welcomeNoRouteLoaded)),
+            body: Center(child: Text(l10n.profileNoTrackLoaded)),
           );
         }
 
@@ -196,7 +196,9 @@ class _HoverReadout extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 sample == null
-                    ? l10n.profileNoDistancePlaceholder
+                    // Em dash + unit; identical across locales, so a
+                    // plain literal instead of an l10n key.
+                    ? '— km'
                     : GeoUtils.formatDistance(sample.distance),
                 style: const TextStyle(
                   fontSize: 13,
@@ -213,7 +215,7 @@ class _HoverReadout extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 sample?.elevation == null
-                    ? l10n.profileNoElevationPlaceholder
+                    ? '— m'
                     : '${sample!.elevation!.round()} m',
                 style: TextStyle(
                   fontSize: 13,

@@ -4,11 +4,12 @@ import '../utils/descent_detector.dart';
 import 'generated/app_localizations.dart';
 
 /// Localized display names for the data-model enums. The enums keep
-/// their English `label` fields because those double as data: they
-/// seed generated waypoint/track names that round-trip through GPX,
-/// and WaypointType parsing matches incoming `<sym>`/`<type>` strings
-/// against label/aliases. Only what the UI *displays* goes through
-/// these extensions.
+/// their English `label` fields because those double as data:
+/// WaypointType parsing matches incoming `<sym>`/`<type>` strings
+/// against label/aliases on import. Waypoint/track *names* are
+/// freeform user data that is never parsed, so generated default
+/// names may safely use these localized labels. Everything the UI
+/// displays goes through these extensions.
 extension WaypointTypeL10n on WaypointType {
   String localizedLabel(AppLocalizations l10n) {
     switch (this) {

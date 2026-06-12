@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:web/web.dart' as web;
+
+import '../l10n/generated/app_localizations.dart';
+import 'local_store.dart';
 
 const _localeStorageKey = 'gpxr.locale.v1';
 
@@ -9,20 +11,25 @@ const _localeStorageKey = 'gpxr.locale.v1';
 /// change through their `AppLocalizations.of(context)` dependency on
 /// the Localizations scope — no extra subscription mechanism needed.
 class AppLocale {
-  static const supported = [Locale('en'), Locale('cs')];
+  /// Persistence seam; tests swap in an [InMemoryLocalStore].
+  static LocalStore store = createLocalStore();
 
   /// English is the default; Czech is opt-in via the drawer toggle.
   static final ValueNotifier<Locale> locale = ValueNotifier<Locale>(
     const Locale('en'),
   );
 
-  /// Reads the persisted preference from localStorage and applies it.
-  /// Call once from [main] before [runApp].
+  /// Reads the persisted preference and applies it when it matches one
+  /// of the generated [AppLocalizations.supportedLocales] — the single
+  /// source of truth for what languages exist. Call once from [main]
+  /// before [runApp].
   static void init() {
-    final v = web.window.localStorage.getItem(_localeStorageKey);
-    final match = supported.where((l) => l.languageCode == v);
-    if (match.isNotEmpty) {
-      locale.value = match.first;
+    final v = store.get(_localeStorageKey);
+    for (final l in AppLocalizations.supportedLocales) {
+      if (l.languageCode == v) {
+        locale.value = l;
+        return;
+      }
     }
   }
 
@@ -32,9 +39,6 @@ class AppLocale {
   /// the language tile at the bottom of the drawer.
   static void toggle() {
     locale.value = isCzech ? const Locale('en') : const Locale('cs');
-    web.window.localStorage.setItem(
-      _localeStorageKey,
-      locale.value.languageCode,
-    );
+    store.set(_localeStorageKey, locale.value.languageCode);
   }
 }

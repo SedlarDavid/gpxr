@@ -83,7 +83,7 @@ class ElevationProfileChart extends StatelessWidget {
         child: Text(
           profile.isEmpty
               ? l10n.profileNoTrackPoints
-              : l10n.climbNoElevationTitle,
+              : l10n.chartNoElevationData,
           style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
         ),
       );

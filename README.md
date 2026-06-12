@@ -131,6 +131,15 @@ files never leave your browser. Works on desktop and mobile.
   moon toggle in the toolbar. The choice is persisted in localStorage
   so the editor opens in the same mode every session
 
+### Languages
+- Full UI localization in **English** (default) and **Czech**,
+  including proper Czech plural forms
+- Switch languages from the drawer's language tile — no reload
+  needed, and the choice is persisted in localStorage
+- Translations live in `lib/l10n/*.arb`; an ARB parity test fails CI
+  when a key is missing a translation, so adding a language is a
+  matter of dropping in a new ARB file
+
 ## Running locally
 
 Requirements: [Flutter](https://docs.flutter.dev/get-started/install)
@@ -231,6 +240,13 @@ Issues and pull requests are welcome. A few conventions:
   plus but not required.
 - No new runtime dependencies without a matching `Why:` in the PR
   description — the project aims to stay lean.
+- Translations: add or update strings in `lib/l10n/app_*.arb` and run
+  `flutter gen-l10n`; commit the ARB and generated files together.
+  The parity test in `test/l10n_parity_test.dart` keeps locales in
+  sync.
+
+Everyone who has contributed is listed in
+[CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Acknowledgements
 
@@ -238,6 +254,8 @@ Issues and pull requests are welcome. A few conventions:
   widget, and OpenStreetMap, OpenTopoMap and Mapy.com for tiles.
 - [Trace de Trail](https://tracedetrail.fr) for publishing race
   waypoint data that the importer draws from.
+- [Tomáš Sláma](https://github.com/slamatomas) for the Czech
+  localization.
 
 ## License
 

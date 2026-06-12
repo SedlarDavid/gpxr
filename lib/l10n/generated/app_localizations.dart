@@ -116,6 +116,12 @@ abstract class AppLocalizations {
   /// **'GPXR - GPX Route Editor'**
   String get appTitle;
 
+  /// elevation profile chart empty-state when the track has points but no elevation values
+  ///
+  /// In en, this message translates to:
+  /// **'No elevation data'**
+  String get chartNoElevationData;
+
   /// tooltip on average grade stat in climb tile
   ///
   /// In en, this message translates to:
@@ -416,6 +422,12 @@ abstract class AppLocalizations {
   /// **'Remove track?'**
   String get dialogRemoveTrackTitle;
 
+  /// rename-track dialog title (own key, distinct from trackRenameTooltip on the edit icon)
+  ///
+  /// In en, this message translates to:
+  /// **'Rename track'**
+  String get dialogRenameTrackTitle;
+
   /// TextField hintText in route name dialog
   ///
   /// In en, this message translates to:
@@ -535,6 +547,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Route'**
   String get drawerSectionRoute;
+
+  /// drawer section header above the waypoint actions
+  ///
+  /// In en, this message translates to:
+  /// **'Waypoints'**
+  String get drawerSectionWaypoints;
 
   /// red SnackBar in GPX export catch block
   ///
@@ -680,6 +698,12 @@ abstract class AppLocalizations {
   /// **'by km'**
   String get mapAddByKm;
 
+  /// tooltip on the red finish badge at the route end on the map
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get mapFinishTooltip;
+
   /// Tooltip on the fit-screen map control button (bottom right)
   ///
   /// In en, this message translates to:
@@ -740,6 +764,12 @@ abstract class AppLocalizations {
   /// **'Route color'**
   String get mapRouteColor;
 
+  /// tooltip on the green start badge at the route start on the map
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get mapStartTooltip;
+
   /// PopupMenuButton tooltip on the map layer switcher button
   ///
   /// In en, this message translates to:
@@ -764,17 +794,11 @@ abstract class AppLocalizations {
   /// **'Hover or drag the chart to inspect'**
   String get profileHoverHint;
 
-  /// Hover readout strip below the chart: distance slot when nothing is hovered (em dash + unit). Identical in Czech; keyed s
+  /// profile detail defensive empty-state body when opened without data
   ///
   /// In en, this message translates to:
-  /// **'— km'**
-  String get profileNoDistancePlaceholder;
-
-  /// Hover readout strip: elevation slot when nothing is hovered or elevation is missing. Identical in Czech.
-  ///
-  /// In en, this message translates to:
-  /// **'— m'**
-  String get profileNoElevationPlaceholder;
+  /// **'No route loaded'**
+  String get profileNoTrackLoaded;
 
   /// Empty-state text centered in the chart container when the elevation profile has no track points (profile.isEmpty branch
   ///
@@ -848,6 +872,12 @@ abstract class AppLocalizations {
   /// **'No waypoints'**
   String get splitNoWaypointsTitle;
 
+  /// tooltip on the waypoint-count stat chip in the sidebar header
+  ///
+  /// In en, this message translates to:
+  /// **'Waypoints'**
+  String get statWaypointsTooltip;
+
   /// sidebar tab title
   ///
   /// In en, this message translates to:
@@ -896,6 +926,12 @@ abstract class AppLocalizations {
   /// **'Track pts'**
   String get toolbarCheckTrackPts;
 
+  /// toolbar visibility checkbox label for waypoints; composed into toolbarTooltipShow/Hide
+  ///
+  /// In en, this message translates to:
+  /// **'Waypoints'**
+  String get toolbarCheckWaypoints;
+
   /// tooltip on hamburger IconButton that opens the drawer
   ///
   /// In en, this message translates to:
@@ -907,6 +943,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Point'**
   String get toolbarModeAddPoint;
+
+  /// edit-mode toggle label (add-waypoint mode); also used as tooltip via _ToolbarToggle
+  ///
+  /// In en, this message translates to:
+  /// **'Add Waypoint'**
+  String get toolbarModeAddWaypoint;
 
   /// edit-mode toggle label (delete-point mode, red accent); also used as tooltip via _ToolbarToggle line 1089. Translated as
   ///
@@ -949,6 +991,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change color'**
   String get trackChangeColorTooltip;
+
+  /// fallback display name for an unnamed track; also seeds the rename dialog, so it may end up as the track name in exported GPX (freeform user data, never parsed)
+  ///
+  /// In en, this message translates to:
+  /// **'Track {number}'**
+  String trackDefaultName(int number);
 
   /// tooltip on distance stat in track tile
   ///
@@ -1225,6 +1273,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Distance (km)'**
   String get wptDistanceLabel;
+
+  /// tooltip on the edit icon in a waypoint tile (distinct from dialogEditWaypointTitle)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Waypoint'**
+  String get wptEditTooltip;
 
   /// Waypoints tab empty-state subtitle
   ///

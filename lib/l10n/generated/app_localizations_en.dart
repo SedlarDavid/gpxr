@@ -18,6 +18,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'GPXR - GPX Route Editor';
 
   @override
+  String get chartNoElevationData => 'No elevation data';
+
+  @override
   String get climbAvgGradeTooltip => 'Average grade';
 
   @override
@@ -191,6 +194,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialogRemoveTrackTitle => 'Remove track?';
 
   @override
+  String get dialogRenameTrackTitle => 'Rename track';
+
+  @override
   String get dialogRouteNameHint => 'Enter route name';
 
   @override
@@ -250,6 +256,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawerSectionRoute => 'Route';
+
+  @override
+  String get drawerSectionWaypoints => 'Waypoints';
 
   @override
   String errorExportFailed(String error) {
@@ -375,6 +384,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapAddByKm => 'by km';
 
   @override
+  String get mapFinishTooltip => 'Finish';
+
+  @override
   String get mapFitToRoute => 'Fit to route';
 
   @override
@@ -405,6 +417,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapRouteColor => 'Route color';
 
   @override
+  String get mapStartTooltip => 'Start';
+
+  @override
   String get mapStyleTooltip => 'Map style';
 
   @override
@@ -417,10 +432,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileHoverHint => 'Hover or drag the chart to inspect';
 
   @override
-  String get profileNoDistancePlaceholder => '— km';
-
-  @override
-  String get profileNoElevationPlaceholder => '— m';
+  String get profileNoTrackLoaded => 'No route loaded';
 
   @override
   String get profileNoTrackPoints => 'No track points';
@@ -464,6 +476,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splitNoWaypointsTitle => 'No waypoints';
 
   @override
+  String get statWaypointsTooltip => 'Waypoints';
+
+  @override
   String get tabClimbs => 'Climbs';
 
   @override
@@ -489,10 +504,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolbarCheckTrackPts => 'Track pts';
 
   @override
+  String get toolbarCheckWaypoints => 'Waypoints';
+
+  @override
   String get toolbarMenuTooltip => 'Menu';
 
   @override
   String get toolbarModeAddPoint => 'Add Point';
+
+  @override
+  String get toolbarModeAddWaypoint => 'Add Waypoint';
 
   @override
   String get toolbarModeDelete => 'Delete';
@@ -518,6 +539,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackChangeColorTooltip => 'Change color';
+
+  @override
+  String trackDefaultName(int number) {
+    return 'Track $number';
+  }
 
   @override
   String get trackDistanceTooltip => 'Distance';
@@ -708,6 +734,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wptDistanceLabel => 'Distance (km)';
+
+  @override
+  String get wptEditTooltip => 'Edit Waypoint';
 
   @override
   String get wptEmptyHint =>

@@ -367,7 +367,7 @@ class _MapViewState extends State<MapView> {
               onPressed: () {
                 final name = nameController.text.isEmpty
                     ? l10n.wptDefaultName(
-                        selectedType.label,
+                        selectedType.localizedLabel(l10n),
                         provider.data!.waypoints.length + 1,
                       )
                     : nameController.text;
@@ -828,7 +828,7 @@ class _MapViewState extends State<MapView> {
             child: _EndpointBadge(
               color: const Color(0xFF22C55E),
               icon: Icons.play_arrow_rounded,
-              tooltip: l10n.wptTypeStart,
+              tooltip: l10n.mapStartTooltip,
             ),
           ),
         ),
@@ -845,7 +845,7 @@ class _MapViewState extends State<MapView> {
             child: _EndpointBadge(
               color: const Color(0xFFEF4444),
               icon: Icons.flag_rounded,
-              tooltip: l10n.wptTypeFinish,
+              tooltip: l10n.mapFinishTooltip,
             ),
           ),
         ),
