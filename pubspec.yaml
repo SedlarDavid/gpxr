@@ -1,13 +1,15 @@
 name: gpxr
 description: "A lightweight GPX route editor for the web."
 publish_to: 'none'
-version: 1.7.0+11
+version: 1.8.0+12
 
 environment:
   sdk: ^3.11.1
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
   cupertino_icons: ^1.0.8
   flutter_map: ^7.0.2
@@ -29,3 +31,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true

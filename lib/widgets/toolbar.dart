@@ -5,9 +5,12 @@ import 'package:file_picker/file_picker.dart';
 import 'package:web/web.dart' as web;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/enum_l10n.dart';
+import '../l10n/l10n.dart';
 import '../models/gpx_models.dart';
 import '../providers/gpx_provider.dart';
 import '../services/tracedetrail_importer.dart';
+import '../utils/app_locale.dart';
 import '../utils/theme.dart';
 import 'add_waypoint_by_distance_dialog.dart';
 
@@ -47,6 +50,7 @@ class Toolbar extends StatelessWidget {
     GpxProvider provider,
     bool compact,
   ) {
+    final l10n = context.l10n;
     final smallGap = SizedBox(width: compact ? 2 : 4);
 
     // Hamburger opens the Scaffold drawer where file ops + bulk tools
@@ -55,7 +59,7 @@ class Toolbar extends StatelessWidget {
     final hamburger = Builder(
       builder: (ctx) => IconButton(
         icon: const Icon(Icons.menu_rounded),
-        tooltip: 'Menu',
+        tooltip: l10n.toolbarMenuTooltip,
         visualDensity: VisualDensity.compact,
         onPressed: () => Scaffold.of(ctx).openDrawer(),
       ),
@@ -102,7 +106,7 @@ class Toolbar extends StatelessWidget {
           children: [
             _ToolbarToggle(
               icon: Icons.pan_tool_rounded,
-              label: 'View',
+              label: l10n.toolbarModeView,
               isActive: provider.editMode == EditMode.view,
               onTap: provider.hasData
                   ? () => provider.setEditMode(EditMode.view)
@@ -112,7 +116,7 @@ class Toolbar extends StatelessWidget {
             smallGap,
             _ToolbarToggle(
               icon: Icons.add_location_alt_rounded,
-              label: 'Add Point',
+              label: l10n.toolbarModeAddPoint,
               isActive: provider.editMode == EditMode.addPoint,
               onTap: provider.hasData
                   ? () => provider.setEditMode(EditMode.addPoint)
@@ -122,7 +126,7 @@ class Toolbar extends StatelessWidget {
             smallGap,
             _ToolbarToggle(
               icon: Icons.add_location_rounded,
-              label: 'Add Waypoint',
+              label: l10n.toolbarModeAddWaypoint,
               isActive: provider.editMode == EditMode.addWaypoint,
               onTap: provider.hasData
                   ? () => provider.setEditMode(EditMode.addWaypoint)
@@ -132,7 +136,7 @@ class Toolbar extends StatelessWidget {
             smallGap,
             _ToolbarToggle(
               icon: Icons.delete_outline_rounded,
-              label: 'Delete',
+              label: l10n.toolbarModeDelete,
               isActive: provider.editMode == EditMode.deletePoint,
               onTap: provider.hasData
                   ? () => provider.setEditMode(EditMode.deletePoint)
@@ -154,7 +158,7 @@ class Toolbar extends StatelessWidget {
               const SizedBox(width: 12),
               _ToolbarCheck(
                 icon: Icons.flag_rounded,
-                label: 'Waypoints',
+                label: l10n.toolbarCheckWaypoints,
                 isChecked: provider.showWaypoints,
                 onTap: provider.toggleWaypoints,
                 compact: compact,
@@ -162,7 +166,7 @@ class Toolbar extends StatelessWidget {
               smallGap,
               _ToolbarCheck(
                 icon: Icons.circle,
-                label: 'Track pts',
+                label: l10n.toolbarCheckTrackPts,
                 isChecked: provider.showTrackPoints,
                 onTap: provider.toggleTrackPoints,
                 iconSize: 10,
@@ -197,13 +201,16 @@ class _ThemeToggleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: AppTheme.themeMode,
       builder: (_, mode, _) {
         final dark = mode == ThemeMode.dark;
         return IconButton(
           icon: Icon(dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
-          tooltip: dark ? 'Switch to light mode' : 'Switch to dark mode',
+          tooltip: dark
+              ? l10n.toolbarSwitchToLightMode
+              : l10n.toolbarSwitchToDarkMode,
           visualDensity: VisualDensity.compact,
           onPressed: AppTheme.toggleMode,
         );
@@ -225,6 +232,7 @@ class GpxDrawer extends StatelessWidget {
     AppTheme.subscribe(context);
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final hasData = provider.hasData;
         return Drawer(
           width: 320,
@@ -291,52 +299,52 @@ class GpxDrawer extends StatelessWidget {
                       return ListView(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         children: [
-                          _DrawerSection(label: 'File'),
+                          _DrawerSection(label: l10n.drawerSectionFile),
                           _DrawerItem(
                             icon: Icons.add_rounded,
-                            label: 'New route',
+                            label: l10n.drawerNewRoute,
                             onTap: () =>
                                 run((ctx) => _confirmNew(ctx, provider)),
                           ),
                           _DrawerItem(
                             icon: Icons.file_open_rounded,
-                            label: 'Import GPX…',
+                            label: l10n.drawerImportGpx,
                             onTap: () =>
                                 run((ctx) => _importFile(ctx, provider)),
                           ),
                           _DrawerItem(
                             icon: Icons.library_add_rounded,
-                            label: 'Merge GPX…',
+                            label: l10n.drawerMergeGpx,
                             enabled: hasData,
                             onTap: () =>
                                 run((ctx) => _appendFiles(ctx, provider)),
                           ),
                           _DrawerItem(
                             icon: Icons.download_rounded,
-                            label: 'Export GPX',
+                            label: l10n.drawerExportGpx,
                             enabled: hasData,
                             onTap: () =>
                                 run((ctx) => _exportFile(ctx, provider)),
                           ),
                           _DrawerItem(
                             icon: Icons.watch_rounded,
-                            label: 'Export FIT (Garmin course)',
+                            label: l10n.drawerExportFit,
                             enabled: hasData,
                             onTap: () =>
                                 run((ctx) => _exportFitFile(ctx, provider)),
                           ),
                           _DrawerItem(
                             icon: Icons.download_for_offline_rounded,
-                            label: 'Export TCX (legacy)',
+                            label: l10n.drawerExportTcx,
                             enabled: hasData,
                             onTap: () =>
                                 run((ctx) => _exportTcxFile(ctx, provider)),
                           ),
                           const SizedBox(height: 8),
-                          _DrawerSection(label: 'Waypoints'),
+                          _DrawerSection(label: l10n.drawerSectionWaypoints),
                           _DrawerItem(
                             icon: Icons.straighten_rounded,
-                            label: 'Add by km…',
+                            label: l10n.drawerAddByKm,
                             enabled: hasData,
                             onTap: () => run(
                               (ctx) => showAddWaypointByDistanceDialog(
@@ -347,7 +355,7 @@ class GpxDrawer extends StatelessWidget {
                           ),
                           _DrawerItem(
                             icon: Icons.landscape_rounded,
-                            label: 'Auto-create from climbs',
+                            label: l10n.drawerAutoCreateFromClimbs,
                             enabled: hasData,
                             onTap: () => run(
                               (ctx) => _autoWaypointsFromClimbs(ctx, provider),
@@ -355,7 +363,7 @@ class GpxDrawer extends StatelessWidget {
                           ),
                           _DrawerItem(
                             icon: Icons.public_rounded,
-                            label: 'Import from Trace de Trail…',
+                            label: l10n.drawerImportFromTraceDeTrail,
                             enabled: hasData,
                             onTap: () => run(
                               (ctx) =>
@@ -363,10 +371,10 @@ class GpxDrawer extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          _DrawerSection(label: 'Route'),
+                          _DrawerSection(label: l10n.drawerSectionRoute),
                           _DrawerItem(
                             icon: Icons.swap_horiz_rounded,
-                            label: 'Reverse direction',
+                            label: l10n.drawerReverseDirection,
                             enabled: hasData,
                             onTap: () => run((_) => provider.reverseRoute()),
                           ),
@@ -374,9 +382,10 @@ class GpxDrawer extends StatelessWidget {
                           const Divider(height: 1),
                           _DrawerItem(
                             icon: Icons.lightbulb_outline_rounded,
-                            label: 'Request a feature',
+                            label: l10n.drawerRequestFeature,
                             onTap: () => run((_) => _openFeatureRequest()),
                           ),
+                          const _LanguageTile(),
                         ],
                       );
                     },
@@ -409,6 +418,41 @@ class _DrawerSection extends StatelessWidget {
           color: AppTheme.textSecondary,
         ),
       ),
+    );
+  }
+}
+
+/// Unobtrusive language toggle at the bottom of the drawer. Tapping
+/// flips between English (default) and Czech without closing the
+/// drawer, so the relabelling is immediately visible.
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile();
+
+  @override
+  Widget build(BuildContext context) {
+    AppTheme.subscribe(context);
+    final l10n = context.l10n;
+    return ListTile(
+      leading: Icon(
+        Icons.translate_rounded,
+        size: 20,
+        color: AppTheme.textPrimary,
+      ),
+      title: Text(
+        l10n.drawerLanguage,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          color: AppTheme.textPrimary,
+        ),
+      ),
+      trailing: Text(
+        AppLocale.isCzech ? l10n.languageCzech : l10n.languageEnglish,
+        style: TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+      ),
+      onTap: AppLocale.toggle,
+      dense: true,
+      visualDensity: VisualDensity.compact,
     );
   }
 }
@@ -451,19 +495,20 @@ Future<void> _autoWaypointsFromClimbs(
 ) async {
   final added = provider.autoWaypointsFromClimbs();
   if (!context.mounted) return;
+  final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   if (added == 0) {
     messenger.showSnackBar(
-      const SnackBar(
-        content: Text('No new climbs found to mark'),
-        backgroundColor: Color(0xFFF59E0B),
+      SnackBar(
+        content: Text(l10n.wptNoNewClimbsFound),
+        backgroundColor: const Color(0xFFF59E0B),
       ),
     );
     return;
   }
   messenger.showSnackBar(
     SnackBar(
-      content: Text('Added $added summit waypoint${added == 1 ? '' : 's'}'),
+      content: Text(l10n.wptAddedSummitWaypoints(added)),
       backgroundColor: const Color(0xFF22C55E),
       duration: const Duration(seconds: 3),
     ),
@@ -475,28 +520,27 @@ void _confirmNew(BuildContext context, GpxProvider provider) {
     provider.createNew();
     return;
   }
+  final l10n = context.l10n;
   showDialog(
     context: context,
     builder: (ctx) => AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: const Text(
-        'New Route',
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      title: Text(
+        l10n.dialogNewRouteTitle,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
       ),
-      content: const Text(
-        'Create a new empty route? Unsaved changes will be lost.',
-      ),
+      content: Text(l10n.dialogNewRouteBody),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         FilledButton(
           onPressed: () {
             provider.createNew();
             Navigator.pop(ctx);
           },
-          child: const Text('Create New'),
+          child: Text(l10n.dialogCreateNewButton),
         ),
       ],
     ),
@@ -504,6 +548,7 @@ void _confirmNew(BuildContext context, GpxProvider provider) {
 }
 
 Future<void> _importFile(BuildContext context, GpxProvider provider) async {
+  final l10n = context.l10n;
   final controller = _LoadingController(context);
   try {
     // Show the dialog BEFORE opening the picker. The OS picker will
@@ -513,7 +558,7 @@ Future<void> _importFile(BuildContext context, GpxProvider provider) async {
     // bytes-read phase that previously showed no feedback at all.
     // We await an actual frame so the dialog is painted before the
     // synchronous picker call yields control.
-    controller.show('Opening file…');
+    controller.show(l10n.loadingOpeningFile);
     await WidgetsBinding.instance.endOfFrame;
 
     final result = await FilePicker.platform.pickFiles(
@@ -526,7 +571,7 @@ Future<void> _importFile(BuildContext context, GpxProvider provider) async {
       allowMultiple: true,
       onFileLoading: (status) {
         if (status == FilePickerStatus.picking) {
-          controller.update('Reading file…');
+          controller.update(l10n.loadingReadingFile);
         }
       },
     );
@@ -539,14 +584,16 @@ Future<void> _importFile(BuildContext context, GpxProvider provider) async {
     final firstFile = files.first;
     await controller.runTask(
       message: files.length == 1
-          ? 'Parsing ${firstFile.name}…'
-          : 'Parsing 1 of ${files.length}: ${firstFile.name}…',
+          ? l10n.loadingParsingFile(firstFile.name)
+          : l10n.loadingParsingFileOfTotal(1, files.length, firstFile.name),
       task: () async {
         final content = utf8.decode(firstFile.bytes!);
         provider.loadFromString(content, firstFile.name);
         for (int i = 1; i < files.length; i++) {
           final f = files[i];
-          controller.update('Parsing ${i + 1} of ${files.length}: ${f.name}…');
+          controller.update(
+            l10n.loadingParsingFileOfTotal(i + 1, files.length, f.name),
+          );
           // Yield a frame between files so the message visibly
           // updates instead of jumping from "1 of 4" straight to
           // dismissed when the loop finishes.
@@ -575,7 +622,7 @@ Future<void> _importFile(BuildContext context, GpxProvider provider) async {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Failed to import file: $e'),
+          content: Text(l10n.errorImportFailed(e.toString())),
           backgroundColor: const Color(0xFFEF4444),
         ),
       );
@@ -594,9 +641,10 @@ Future<void> _appendFiles(BuildContext context, GpxProvider provider) async {
     await _importFile(context, provider);
     return;
   }
+  final l10n = context.l10n;
   final controller = _LoadingController(context);
   try {
-    controller.show('Opening file…');
+    controller.show(l10n.loadingOpeningFile);
     await WidgetsBinding.instance.endOfFrame;
 
     final result = await FilePicker.platform.pickFiles(
@@ -606,7 +654,7 @@ Future<void> _appendFiles(BuildContext context, GpxProvider provider) async {
       allowMultiple: true,
       onFileLoading: (status) {
         if (status == FilePickerStatus.picking) {
-          controller.update('Reading file…');
+          controller.update(l10n.loadingReadingFile);
         }
       },
     );
@@ -617,14 +665,14 @@ Future<void> _appendFiles(BuildContext context, GpxProvider provider) async {
     int added = 0;
     await controller.runTask(
       message: files.length == 1
-          ? 'Merging ${files.first.name}…'
-          : 'Merging 1 of ${files.length}: ${files.first.name}…',
+          ? l10n.loadingMergingFile(files.first.name)
+          : l10n.loadingMergingFileOfTotal(1, files.length, files.first.name),
       task: () async {
         for (int i = 0; i < files.length; i++) {
           final f = files[i];
           if (i > 0) {
             controller.update(
-              'Merging ${i + 1} of ${files.length}: ${f.name}…',
+              l10n.loadingMergingFileOfTotal(i + 1, files.length, f.name),
             );
             await WidgetsBinding.instance.endOfFrame;
           }
@@ -636,10 +684,7 @@ Future<void> _appendFiles(BuildContext context, GpxProvider provider) async {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          'Merged $added track${added == 1 ? '' : 's'} '
-          'from ${files.length} file${files.length == 1 ? '' : 's'}',
-        ),
+        content: Text(l10n.importMergedSummary(added, files.length)),
         backgroundColor: const Color(0xFF22C55E),
         duration: const Duration(seconds: 3),
       ),
@@ -648,7 +693,7 @@ Future<void> _appendFiles(BuildContext context, GpxProvider provider) async {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Failed to merge file: $e'),
+          content: Text(l10n.errorMergeFailed(e.toString())),
           backgroundColor: const Color(0xFFEF4444),
         ),
       );
@@ -663,13 +708,14 @@ Future<bool?> _askEnrichFromTraceDeTrail(
   BuildContext context,
   String sourceUrl,
 ) {
+  final l10n = context.l10n;
   return showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: const Text(
-        'Trace de Trail detected',
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      title: Text(
+        l10n.dialogTraceDeTrailDetectedTitle,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
       ),
       content: SizedBox(
         width: 440,
@@ -677,12 +723,9 @@ Future<bool?> _askEnrichFromTraceDeTrail(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "This GPX was exported from Trace de Trail, which strips "
-              "the waypoints (aid stations, medical points, checkpoints, "
-              "time controls…) when you download it. We can fetch them "
-              "straight from the race page and snap them onto your track.",
-              style: TextStyle(fontSize: 13),
+            Text(
+              l10n.dialogTraceDeTrailDetectedBody,
+              style: const TextStyle(fontSize: 13),
             ),
             const SizedBox(height: 10),
             SelectableText(
@@ -699,11 +742,11 @@ Future<bool?> _askEnrichFromTraceDeTrail(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Skip'),
+          child: Text(l10n.commonSkip),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Import waypoints'),
+          child: Text(l10n.dialogImportWaypointsButton),
         ),
       ],
     ),
@@ -714,6 +757,7 @@ Future<void> _importTraceDeTrailWaypoints(
   BuildContext context,
   GpxProvider provider,
 ) async {
+  final l10n = context.l10n;
   final urlController = TextEditingController(
     text: provider.data?.sourceUrl ?? '',
   );
@@ -721,9 +765,9 @@ Future<void> _importTraceDeTrailWaypoints(
     context: context,
     builder: (ctx) => AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: const Text(
-        'Import waypoints from Trace de Trail',
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      title: Text(
+        l10n.dialogImportTraceDeTrailTitle,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
       ),
       content: SizedBox(
         width: 440,
@@ -731,18 +775,16 @@ Future<void> _importTraceDeTrailWaypoints(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "Trace de Trail's downloadable GPX doesn't include aid "
-              'stations or checkpoints. Paste the race page URL to pull '
-              'them in and snap them onto your track.',
-              style: TextStyle(fontSize: 12),
+            Text(
+              l10n.dialogImportTraceDeTrailBody,
+              style: const TextStyle(fontSize: 12),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: urlController,
               autofocus: true,
-              decoration: const InputDecoration(
-                labelText: 'Race page URL',
+              decoration: InputDecoration(
+                labelText: l10n.dialogRacePageUrlLabel,
                 hintText: 'https://tracedetrail.fr/en/trace/302881',
               ),
               onSubmitted: (v) => Navigator.pop(ctx, v),
@@ -753,11 +795,11 @@ Future<void> _importTraceDeTrailWaypoints(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, urlController.text),
-          child: const Text('Import'),
+          child: Text(l10n.commonImport),
         ),
       ],
     ),
@@ -777,13 +819,14 @@ Future<void> _fetchAndImportWaypoints(
   GpxProvider provider,
   String urlOrId,
 ) async {
+  final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   int? added;
   Object? error;
   final controller = _LoadingController(context);
   try {
     await controller.runTask(
-      message: 'Fetching waypoints from Trace de Trail…',
+      message: l10n.loadingFetchingTraceDeTrail,
       task: () async {
         try {
           final importer = TraceDeTrailImporter();
@@ -805,7 +848,7 @@ Future<void> _fetchAndImportWaypoints(
         : error.toString();
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Import failed: $msg'),
+        content: Text(l10n.importErrorFailed(msg)),
         backgroundColor: const Color(0xFFEF4444),
       ),
     );
@@ -813,16 +856,16 @@ Future<void> _fetchAndImportWaypoints(
   }
   if (added == 0) {
     messenger.showSnackBar(
-      const SnackBar(
-        content: Text('No waypoints found on that page'),
-        backgroundColor: Color(0xFFF59E0B),
+      SnackBar(
+        content: Text(l10n.importNoWaypointsFound),
+        backgroundColor: const Color(0xFFF59E0B),
       ),
     );
     return;
   }
   messenger.showSnackBar(
     SnackBar(
-      content: Text('Imported $added waypoint${added == 1 ? '' : 's'}'),
+      content: Text(l10n.importWaypointsImported(added!)),
       backgroundColor: const Color(0xFF22C55E),
       duration: const Duration(seconds: 3),
     ),
@@ -839,6 +882,7 @@ void _openFeatureRequest() {
 }
 
 void _exportFile(BuildContext context, GpxProvider provider) {
+  final l10n = context.l10n;
   try {
     final xml = provider.exportToString();
     final bytes = utf8.encode(xml);
@@ -857,16 +901,16 @@ void _exportFile(BuildContext context, GpxProvider provider) {
     web.URL.revokeObjectURL(url);
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('GPX file exported successfully'),
-        backgroundColor: Color(0xFF22C55E),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(l10n.exportGpxSuccess),
+        backgroundColor: const Color(0xFF22C55E),
+        duration: const Duration(seconds: 2),
       ),
     );
   } catch (e) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Failed to export: $e'),
+        content: Text(l10n.errorExportFailed(e.toString())),
         backgroundColor: const Color(0xFFEF4444),
       ),
     );
@@ -874,6 +918,7 @@ void _exportFile(BuildContext context, GpxProvider provider) {
 }
 
 void _exportFitFile(BuildContext context, GpxProvider provider) {
+  final l10n = context.l10n;
   try {
     final bytes = provider.exportFitToBytes();
     final blob = web.Blob(
@@ -891,18 +936,16 @@ void _exportFitFile(BuildContext context, GpxProvider provider) {
     web.URL.revokeObjectURL(url);
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'FIT course exported — upload to Garmin Connect → Training → Courses → Import',
-        ),
-        backgroundColor: Color(0xFF22C55E),
-        duration: Duration(seconds: 4),
+      SnackBar(
+        content: Text(l10n.exportFitSuccess),
+        backgroundColor: const Color(0xFF22C55E),
+        duration: const Duration(seconds: 4),
       ),
     );
   } catch (e) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Failed to export FIT: $e'),
+        content: Text(l10n.errorExportFitFailed(e.toString())),
         backgroundColor: const Color(0xFFEF4444),
       ),
     );
@@ -919,6 +962,7 @@ String _fitFileName(String? source) {
 }
 
 void _exportTcxFile(BuildContext context, GpxProvider provider) {
+  final l10n = context.l10n;
   try {
     final xml = provider.exportTcxToString();
     final bytes = utf8.encode(xml);
@@ -937,16 +981,16 @@ void _exportTcxFile(BuildContext context, GpxProvider provider) {
     web.URL.revokeObjectURL(url);
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('TCX file exported — upload to Garmin Connect as course'),
-        backgroundColor: Color(0xFF22C55E),
-        duration: Duration(seconds: 3),
+      SnackBar(
+        content: Text(l10n.exportTcxSuccess),
+        backgroundColor: const Color(0xFF22C55E),
+        duration: const Duration(seconds: 3),
       ),
     );
   } catch (e) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Failed to export TCX: $e'),
+        content: Text(l10n.errorExportTcxFailed(e.toString())),
         backgroundColor: const Color(0xFFEF4444),
       ),
     );
@@ -989,10 +1033,9 @@ class _ActivityToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return Tooltip(
-      message:
-          'Activity type — drives climb grading and grade colors. '
-          'Trail running uses steeper thresholds than cycling.',
+      message: l10n.toolbarActivityTooltip,
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(8),
@@ -1018,7 +1061,7 @@ class _ActivityToggle extends StatelessWidget {
                       color: AppTheme.textPrimary,
                     ),
                     const SizedBox(width: 10),
-                    Text(t.label),
+                    Text(t.localizedLabel(l10n)),
                   ],
                 ),
               ),
@@ -1040,7 +1083,7 @@ class _ActivityToggle extends StatelessWidget {
                 if (!compact) ...[
                   const SizedBox(width: 6),
                   Text(
-                    current.label,
+                    current.localizedLabel(l10n),
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
@@ -1139,10 +1182,11 @@ class _ToolbarToggle extends StatelessWidget {
 /// take seconds (file read, parse, optional remote enrichment) without
 /// the dialog flashing in and out between them.
 class _LoadingController {
-  _LoadingController(this._context);
+  _LoadingController(this._context)
+    : _message = ValueNotifier<String>(_context.l10n.loadingGeneric);
 
   final BuildContext _context;
-  final ValueNotifier<String> _message = ValueNotifier<String>('Loading…');
+  final ValueNotifier<String> _message;
   bool _shown = false;
   bool _disposed = false;
 
@@ -1253,8 +1297,11 @@ class _ToolbarCheck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return Tooltip(
-      message: '${isChecked ? "Hide" : "Show"} $label',
+      message: isChecked
+          ? l10n.toolbarTooltipHide(label)
+          : l10n.toolbarTooltipShow(label),
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(8),

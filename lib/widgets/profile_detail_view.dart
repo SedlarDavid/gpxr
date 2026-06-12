@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/l10n.dart';
 import '../providers/gpx_provider.dart';
 import '../utils/elevation_profile.dart';
 import '../utils/geo_utils.dart';
@@ -47,6 +48,7 @@ class _ProfileDetailViewState extends State<ProfileDetailView>
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
         final data = provider.data;
@@ -55,8 +57,8 @@ class _ProfileDetailViewState extends State<ProfileDetailView>
           // someone does, fall back to a friendly message instead of
           // crashing on null.
           return Scaffold(
-            appBar: AppBar(title: const Text('Elevation profile')),
-            body: const Center(child: Text('No track loaded')),
+            appBar: AppBar(title: Text(l10n.profileTitle)),
+            body: Center(child: Text(l10n.profileNoTrackLoaded)),
           );
         }
 
@@ -87,7 +89,7 @@ class _ProfileDetailViewState extends State<ProfileDetailView>
             title: Text(
               data.name?.trim().isNotEmpty == true
                   ? data.name!
-                  : 'Elevation profile',
+                  : l10n.profileTitle,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -132,11 +134,11 @@ class _ProfileDetailViewState extends State<ProfileDetailView>
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
-                    tabs: const [
-                      Tab(text: 'Climbs'),
-                      Tab(text: 'Descents'),
-                      Tab(text: 'Splits'),
-                      Tab(text: 'Waypoints'),
+                    tabs: [
+                      Tab(text: l10n.tabClimbs),
+                      Tab(text: l10n.tabDescents),
+                      Tab(text: l10n.tabSplits),
+                      Tab(text: l10n.tabWaypoints),
                     ],
                   ),
                   const Divider(height: 1),
@@ -174,6 +176,7 @@ class _HoverReadout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return ValueListenableBuilder<double?>(
       valueListenable: provider.hoverDistance,
       builder: (context, d, _) {
@@ -193,6 +196,8 @@ class _HoverReadout extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 sample == null
+                    // Em dash + unit; identical across locales, so a
+                    // plain literal instead of an l10n key.
                     ? '— km'
                     : GeoUtils.formatDistance(sample.distance),
                 style: const TextStyle(
@@ -221,7 +226,7 @@ class _HoverReadout extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                'Hover or drag the chart to inspect',
+                l10n.profileHoverHint,
                 style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
               ),
             ],

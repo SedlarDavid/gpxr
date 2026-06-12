@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/enum_l10n.dart';
+import '../l10n/l10n.dart';
 import '../models/gpx_models.dart';
 import '../providers/gpx_provider.dart';
 import '../utils/climb_detector.dart';
@@ -67,7 +69,7 @@ class _EmptyState extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'No route loaded',
+                context.l10n.welcomeNoRouteLoaded,
                 style: TextStyle(
                   color: AppTheme.textSecondary,
                   fontSize: 15,
@@ -76,7 +78,7 @@ class _EmptyState extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Import a GPX file or create a new route to get started',
+                context.l10n.welcomeImportHint,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppTheme.textSecondary.withValues(alpha: 0.7),
@@ -120,6 +122,7 @@ class _SidebarContentState extends State<_SidebarContent>
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return Container(
       width: widget.mobile ? null : (widget.width ?? 340),
       decoration: BoxDecoration(
@@ -150,13 +153,13 @@ class _SidebarContentState extends State<_SidebarContent>
               fontSize: 12,
               fontWeight: FontWeight.w600,
             ),
-            tabs: const [
-              Tab(text: 'Tracks'),
-              Tab(text: 'Points'),
-              Tab(text: 'Waypoints'),
-              Tab(text: 'Climbs'),
-              Tab(text: 'Descents'),
-              Tab(text: 'Splits'),
+            tabs: [
+              Tab(text: l10n.tabTracks),
+              Tab(text: l10n.tabPoints),
+              Tab(text: l10n.tabWaypoints),
+              Tab(text: l10n.tabClimbs),
+              Tab(text: l10n.tabDescents),
+              Tab(text: l10n.tabSplits),
             ],
           ),
           const Divider(height: 1),
@@ -187,6 +190,7 @@ class _RouteStats extends StatelessWidget {
     AppTheme.subscribe(context);
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final data = provider.data!;
         // Sum per-track stats rather than computing on a flattened
         // point list. Concatenating tracks across the Bergen↔Voss↔Oslo
@@ -238,7 +242,7 @@ class _RouteStats extends StatelessWidget {
         final displayName =
             _firstNonBlank(data.name) ??
             _filenameAsTitle(provider.fileName) ??
-            'Untitled Route';
+            l10n.trackUntitledRoute;
 
         return Padding(
           padding: const EdgeInsets.all(16),
@@ -269,7 +273,7 @@ class _RouteStats extends StatelessWidget {
                     icon: const Icon(Icons.edit_rounded, size: 16),
                     onPressed: () => _editRouteName(context, provider),
                     visualDensity: VisualDensity.compact,
-                    tooltip: 'Edit name',
+                    tooltip: l10n.trackEditNameTooltip,
                   ),
                 ],
               ),
@@ -279,20 +283,20 @@ class _RouteStats extends StatelessWidget {
                   _StatChip(
                     icon: Icons.straighten_rounded,
                     label: GeoUtils.formatDistance(distance),
-                    tooltip: 'Total distance',
+                    tooltip: l10n.trackTotalDistanceTooltip,
                   ),
                   const SizedBox(width: 8),
                   _StatChip(
                     icon: Icons.trending_up_rounded,
                     label: GeoUtils.formatElevation(gain),
-                    tooltip: 'Elevation gain',
+                    tooltip: l10n.commonElevationGain,
                     color: const Color(0xFF22C55E),
                   ),
                   const SizedBox(width: 8),
                   _StatChip(
                     icon: Icons.trending_down_rounded,
                     label: GeoUtils.formatElevation(loss),
-                    tooltip: 'Elevation loss',
+                    tooltip: l10n.commonElevationLoss,
                     color: const Color(0xFFEF4444),
                   ),
                 ],
@@ -302,14 +306,14 @@ class _RouteStats extends StatelessWidget {
                 children: [
                   _StatChip(
                     icon: Icons.location_on_rounded,
-                    label: '$trackPointCount pts',
-                    tooltip: 'Track points',
+                    label: l10n.trackPointsCount(trackPointCount),
+                    tooltip: l10n.trackPointsTooltip,
                   ),
                   const SizedBox(width: 8),
                   _StatChip(
                     icon: Icons.flag_rounded,
-                    label: '${data.waypoints.length} wpts',
-                    tooltip: 'Waypoints',
+                    label: l10n.wptCount(data.waypoints.length),
+                    tooltip: l10n.statWaypointsTooltip,
                   ),
                 ],
               ),
@@ -334,7 +338,7 @@ class _RouteStats extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                         onTap: () => showProfileDetailDialog(context),
                         child: Tooltip(
-                          message: 'Open profile detail',
+                          message: l10n.profileOpenDetailTooltip,
                           child: Padding(
                             padding: const EdgeInsets.all(4),
                             child: Icon(
@@ -374,31 +378,32 @@ class _RouteStats extends StatelessWidget {
   }
 
   void _editRouteName(BuildContext context, GpxProvider provider) {
+    final l10n = context.l10n;
     final controller = TextEditingController(text: provider.data?.name ?? '');
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text(
-          'Route Name',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l10n.dialogRouteNameTitle,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Enter route name'),
+          decoration: InputDecoration(hintText: l10n.dialogRouteNameHint),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () {
               provider.updateRouteName(controller.text);
               Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(l10n.commonSave),
           ),
         ],
       ),
@@ -464,6 +469,7 @@ class TracksList extends StatelessWidget {
     AppTheme.subscribe(context);
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final tracks = provider.data?.tracks ?? const <GpxTrack>[];
         if (tracks.isEmpty) {
           return Center(
@@ -479,7 +485,7 @@ class TracksList extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'No tracks loaded',
+                    l10n.trackEmptyTitle,
                     style: TextStyle(
                       color: AppTheme.textSecondary,
                       fontSize: 13,
@@ -487,7 +493,7 @@ class TracksList extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Use Import GPX or Merge GPX from the menu to add tracks.',
+                    l10n.trackEmptyHint,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppTheme.textSecondary.withValues(alpha: 0.7),
@@ -559,9 +565,10 @@ class _TrackTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     final provider = context.read<GpxProvider>();
     final displayName = (track.name == null || track.name!.trim().isEmpty)
-        ? 'Track ${index + 1}'
+        ? l10n.trackDefaultName(index + 1)
         : track.name!.trim();
     final dim = visible ? 1.0 : 0.45;
 
@@ -610,7 +617,9 @@ class _TrackTile extends StatelessWidget {
                     minWidth: 28,
                     minHeight: 28,
                   ),
-                  tooltip: visible ? 'Hide track' : 'Show track',
+                  tooltip: visible
+                      ? l10n.trackHideTooltip
+                      : l10n.trackShowTooltip,
                 ),
                 IconButton(
                   icon: const Icon(Icons.edit_rounded, size: 14),
@@ -621,7 +630,7 @@ class _TrackTile extends StatelessWidget {
                     minWidth: 28,
                     minHeight: 28,
                   ),
-                  tooltip: 'Rename track',
+                  tooltip: l10n.trackRenameTooltip,
                 ),
                 if (canDelete)
                   IconButton(
@@ -634,7 +643,7 @@ class _TrackTile extends StatelessWidget {
                       minWidth: 28,
                       minHeight: 28,
                     ),
-                    tooltip: 'Remove track',
+                    tooltip: l10n.trackRemoveTooltip,
                   ),
               ],
             ),
@@ -644,20 +653,20 @@ class _TrackTile extends StatelessWidget {
                 _ClimbStat(
                   icon: Icons.straighten_rounded,
                   label: GeoUtils.formatDistance(distance),
-                  tooltip: 'Distance',
+                  tooltip: l10n.trackDistanceTooltip,
                 ),
                 const SizedBox(width: 6),
                 _ClimbStat(
                   icon: Icons.trending_up_rounded,
-                  label: '+${gain.round()} m',
-                  tooltip: 'Elevation gain',
+                  label: l10n.commonGainMeters(gain.round()),
+                  tooltip: l10n.commonElevationGain,
                   color: const Color(0xFF22C55E),
                 ),
                 const SizedBox(width: 6),
                 _ClimbStat(
                   icon: Icons.trending_down_rounded,
-                  label: '\u2212${loss.round()} m',
-                  tooltip: 'Elevation loss',
+                  label: l10n.commonLossMeters(loss.round()),
+                  tooltip: l10n.commonElevationLoss,
                   color: const Color(0xFFEF4444),
                 ),
               ],
@@ -668,7 +677,7 @@ class _TrackTile extends StatelessWidget {
                 Icon(Icons.circle, size: 7, color: AppTheme.textSecondary),
                 const SizedBox(width: 4),
                 Text(
-                  '$pointCount pts',
+                  l10n.trackPointsCount(pointCount),
                   style: TextStyle(
                     fontSize: 11,
                     color: AppTheme.textSecondary,
@@ -684,7 +693,7 @@ class _TrackTile extends StatelessWidget {
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    '${track.segments.length} segments',
+                    l10n.trackSegmentsCount(track.segments.length),
                     style: TextStyle(
                       fontSize: 11,
                       color: AppTheme.textSecondary,
@@ -701,13 +710,14 @@ class _TrackTile extends StatelessWidget {
   }
 
   void _pickColor(BuildContext context, GpxProvider provider) {
+    final l10n = context.l10n;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text(
-          'Track color',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l10n.dialogTrackColorTitle,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         content: SizedBox(
           width: 280,
@@ -741,7 +751,7 @@ class _TrackTile extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
         ],
       ),
@@ -753,31 +763,32 @@ class _TrackTile extends StatelessWidget {
     GpxProvider provider,
     String currentName,
   ) {
+    final l10n = context.l10n;
     final controller = TextEditingController(text: currentName);
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text(
-          'Rename track',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l10n.dialogRenameTrackTitle,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Track name'),
+          decoration: InputDecoration(hintText: l10n.dialogTrackNameHint),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () {
               provider.setTrackName(track.id, controller.text);
               Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(l10n.commonSave),
           ),
         ],
       ),
@@ -789,22 +800,20 @@ class _TrackTile extends StatelessWidget {
     GpxProvider provider,
     String displayName,
   ) {
+    final l10n = context.l10n;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text(
-          'Remove track?',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l10n.dialogRemoveTrackTitle,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
-        content: Text(
-          'Remove "$displayName" from this view? This does '
-          'not affect the original GPX file on disk.',
-        ),
+        content: Text(l10n.dialogRemoveTrackBody(displayName)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -814,7 +823,7 @@ class _TrackTile extends StatelessWidget {
               provider.removeTrack(track.id);
               Navigator.pop(ctx);
             },
-            child: const Text('Remove'),
+            child: Text(l10n.commonRemove),
           ),
         ],
       ),
@@ -832,7 +841,7 @@ class _ColorSwatchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
     return Tooltip(
-      message: 'Change color',
+      message: context.l10n.trackChangeColorTooltip,
       child: InkWell(
         borderRadius: BorderRadius.circular(6),
         onTap: onTap,
@@ -877,7 +886,7 @@ class _TrackPointsList extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'No track points yet',
+                    context.l10n.trackNoPointsTitle,
                     style: TextStyle(
                       color: AppTheme.textSecondary,
                       fontSize: 13,
@@ -885,7 +894,7 @@ class _TrackPointsList extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Use the add point tool to place points on the map',
+                    context.l10n.trackNoPointsHint,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppTheme.textSecondary.withValues(alpha: 0.7),
@@ -1025,7 +1034,9 @@ class _TrackPointTile extends StatelessWidget {
                     children: [
                       if (point.elevation != null)
                         Text(
-                          'Ele: ${point.elevation!.round()}m',
+                          context.l10n.trackPointElevation(
+                            point.elevation!.round(),
+                          ),
                           style: TextStyle(
                             fontSize: 11,
                             color: AppTheme.textSecondary,
@@ -1058,7 +1069,7 @@ class _TrackPointTile extends StatelessWidget {
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-              tooltip: 'Remove point',
+              tooltip: context.l10n.trackPointRemoveTooltip,
             ),
           ],
         ),
@@ -1092,7 +1103,7 @@ class WaypointsList extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'No waypoints yet',
+                    context.l10n.wptEmptyTitle,
                     style: TextStyle(
                       color: AppTheme.textSecondary,
                       fontSize: 13,
@@ -1100,7 +1111,7 @@ class WaypointsList extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Add stops like aid stations, summits, or water sources',
+                    context.l10n.wptEmptyHint,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppTheme.textSecondary.withValues(alpha: 0.7),
@@ -1114,7 +1125,7 @@ class WaypointsList extends StatelessWidget {
                               showAddWaypointByDistanceDialog(context, provider)
                         : null,
                     icon: const Icon(Icons.straighten_rounded, size: 16),
-                    label: const Text('Add by km'),
+                    label: Text(context.l10n.wptAddByKmButton),
                   ),
                 ],
               ),
@@ -1180,6 +1191,7 @@ class WaypointsList extends StatelessWidget {
     GpxProvider provider,
     GpxWaypoint wpt,
   ) {
+    final l10n = context.l10n;
     final nameController = TextEditingController(text: wpt.name);
     final descController = TextEditingController(text: wpt.description);
     final cutoffController = TextEditingController(text: wpt.cutoff);
@@ -1201,9 +1213,9 @@ class WaypointsList extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text(
-            'Edit Waypoint',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          title: Text(
+            l10n.dialogEditWaypointTitle,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           content: SizedBox(
             width: 360,
@@ -1213,21 +1225,23 @@ class WaypointsList extends StatelessWidget {
               children: [
                 TextField(
                   controller: nameController,
-                  decoration: const InputDecoration(labelText: 'Name'),
+                  decoration: InputDecoration(labelText: l10n.commonNameLabel),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: descController,
-                  decoration: const InputDecoration(labelText: 'Description'),
+                  decoration: InputDecoration(
+                    labelText: l10n.commonDescriptionLabel,
+                  ),
                   maxLines: 2,
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: cutoffController,
-                  decoration: const InputDecoration(
-                    labelText: 'Cutoff (optional)',
-                    hintText: '12:30 or 4:15:00',
-                    helperText: 'Race cutoff time at this waypoint',
+                  decoration: InputDecoration(
+                    labelText: l10n.wptCutoffLabel,
+                    hintText: l10n.wptCutoffHint,
+                    helperText: l10n.wptCutoffHelper,
                   ),
                 ),
                 if (hasTrack) ...[
@@ -1238,15 +1252,19 @@ class WaypointsList extends StatelessWidget {
                       decimal: true,
                     ),
                     decoration: InputDecoration(
-                      labelText: 'Distance (km)',
-                      hintText: 'e.g. 12.5',
-                      helperText:
-                          'Track length: ${totalKm.toStringAsFixed(2)} km — change to slide along route',
+                      labelText: l10n.wptDistanceLabel,
+                      hintText: l10n.wptDistanceHint,
+                      helperText: l10n.wptDistanceHelper(
+                        totalKm.toStringAsFixed(2),
+                      ),
                     ),
                   ),
                 ],
                 const SizedBox(height: 16),
-                Text('Type', style: Theme.of(ctx).textTheme.labelMedium),
+                Text(
+                  l10n.wptTypeLabel,
+                  style: Theme.of(ctx).textTheme.labelMedium,
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 6,
@@ -1266,7 +1284,7 @@ class WaypointsList extends StatelessWidget {
                                 : AppTheme.textSecondary,
                           ),
                           const SizedBox(width: 4),
-                          Text(type.label),
+                          Text(type.localizedLabel(l10n)),
                         ],
                       ),
                       onSelected: (_) {
@@ -1281,7 +1299,7 @@ class WaypointsList extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(l10n.commonCancel),
             ),
             FilledButton(
               onPressed: () {
@@ -1308,7 +1326,7 @@ class WaypointsList extends StatelessWidget {
                 }
                 Navigator.pop(ctx);
               },
-              child: const Text('Save'),
+              child: Text(l10n.commonSave),
             ),
           ],
         ),
@@ -1351,12 +1369,13 @@ class _WaypointTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     final color = WaypointIcons.colorFor(waypoint.type);
     final icon = WaypointIcons.iconFor(waypoint.type);
 
     final detailWidgets = <Widget>[
       Text(
-        waypoint.type.label,
+        waypoint.type.localizedLabel(l10n),
         style: TextStyle(
           fontSize: 11,
           color: color,
@@ -1374,7 +1393,7 @@ class _WaypointTile extends StatelessWidget {
         )
         ..add(
           Text(
-            '@ ${GeoUtils.formatDistance(cumulativeDistance!)}',
+            l10n.wptAtDistance(GeoUtils.formatDistance(cumulativeDistance!)),
             style: TextStyle(
               fontSize: 11,
               color: AppTheme.textSecondary,
@@ -1396,7 +1415,7 @@ class _WaypointTile extends StatelessWidget {
         ..add(const SizedBox(width: 2))
         ..add(
           Text(
-            '${offTrackMeters!.round()}m off',
+            l10n.wptOffTrackMeters(offTrackMeters!.round()),
             style: const TextStyle(
               fontSize: 11,
               color: Color(0xFFB45309),
@@ -1465,7 +1484,7 @@ class _WaypointTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    waypoint.name ?? 'Unnamed',
+                    waypoint.name ?? l10n.wptUnnamed,
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
@@ -1484,7 +1503,7 @@ class _WaypointTile extends StatelessWidget {
                 visualDensity: VisualDensity.compact,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                tooltip: 'Snap to track',
+                tooltip: l10n.wptSnapTooltip,
               ),
             IconButton(
               icon: const Icon(Icons.edit_rounded, size: 14),
@@ -1492,7 +1511,7 @@ class _WaypointTile extends StatelessWidget {
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-              tooltip: 'Edit waypoint',
+              tooltip: l10n.wptEditTooltip,
             ),
             IconButton(
               icon: const Icon(Icons.close_rounded, size: 14),
@@ -1500,7 +1519,7 @@ class _WaypointTile extends StatelessWidget {
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-              tooltip: 'Remove waypoint',
+              tooltip: l10n.wptRemoveTooltip,
             ),
           ],
         ),
@@ -1517,21 +1536,21 @@ class ClimbsList extends StatelessWidget {
     AppTheme.subscribe(context);
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final profile = provider.elevationProfile();
         if (profile.isEmpty || !profile.hasElevation) {
           return _ClimbsEmpty(
             icon: Icons.landscape_rounded,
-            title: 'No elevation data',
-            subtitle: 'Import a GPX with elevation to see climb analysis.',
+            title: l10n.climbNoElevationTitle,
+            subtitle: l10n.climbNoElevationHint,
           );
         }
         final climbs = provider.climbs();
         if (climbs.isEmpty) {
           return _ClimbsEmpty(
             icon: Icons.landscape_rounded,
-            title: 'No significant climbs',
-            subtitle:
-                'This track is relatively flat — climbs under 30 m gain or 300 m length are ignored.',
+            title: l10n.climbEmptyTitle,
+            subtitle: l10n.climbEmptyHint,
           );
         }
         return ListView.separated(
@@ -1611,6 +1630,7 @@ class _ClimbTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     final avgPct = climb.averageGrade * 100;
     final maxPct = climb.maxGrade * 100;
     final gradeColor = _gradeColor(avgPct, activity);
@@ -1662,7 +1682,7 @@ class _ClimbTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Climb ${index + 1}',
+                        l10n.climbDefaultName(index + 1),
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -1691,7 +1711,7 @@ class _ClimbTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    category.label,
+                    category.localizedLabel(l10n),
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -1708,20 +1728,20 @@ class _ClimbTile extends StatelessWidget {
                 _ClimbStat(
                   icon: Icons.straighten_rounded,
                   label: GeoUtils.formatDistance(climb.length),
-                  tooltip: 'Length',
+                  tooltip: l10n.commonLengthTooltip,
                 ),
                 const SizedBox(width: 6),
                 _ClimbStat(
                   icon: Icons.trending_up_rounded,
-                  label: '+${climb.gain.round()} m',
-                  tooltip: 'Elevation gain',
+                  label: l10n.commonGainMeters(climb.gain.round()),
+                  tooltip: l10n.commonElevationGain,
                   color: const Color(0xFF22C55E),
                 ),
                 const SizedBox(width: 6),
                 _ClimbStat(
                   icon: Icons.show_chart_rounded,
                   label: '${avgPct.toStringAsFixed(1)}%',
-                  tooltip: 'Average grade',
+                  tooltip: l10n.climbAvgGradeTooltip,
                   color: gradeColor,
                 ),
               ],
@@ -1736,7 +1756,7 @@ class _ClimbTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 3),
                 Text(
-                  'Max ${maxPct.toStringAsFixed(1)}%',
+                  l10n.climbMaxGrade(maxPct.toStringAsFixed(1)),
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -1751,7 +1771,10 @@ class _ClimbTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 3),
                 Text(
-                  '${climb.startElevation.round()} → ${climb.endElevation.round()} m',
+                  l10n.climbElevationRange(
+                    climb.startElevation.round(),
+                    climb.endElevation.round(),
+                  ),
                   style: TextStyle(
                     fontSize: 11,
                     color: AppTheme.textSecondary,
@@ -1874,21 +1897,21 @@ class DescentsList extends StatelessWidget {
     AppTheme.subscribe(context);
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final profile = provider.elevationProfile();
         if (profile.isEmpty || !profile.hasElevation) {
           return _ClimbsEmpty(
             icon: Icons.trending_down_rounded,
-            title: 'No elevation data',
-            subtitle: 'Import a GPX with elevation to see descent analysis.',
+            title: l10n.climbNoElevationTitle,
+            subtitle: l10n.descentNoElevationHint,
           );
         }
         final descents = provider.descents();
         if (descents.isEmpty) {
           return _ClimbsEmpty(
             icon: Icons.trending_down_rounded,
-            title: 'No significant descents',
-            subtitle:
-                'This track is relatively flat — descents under 30 m loss or 300 m length are ignored.',
+            title: l10n.descentEmptyTitle,
+            subtitle: l10n.descentEmptyHint,
           );
         }
         return ListView.separated(
@@ -1922,6 +1945,7 @@ class _DescentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     final avgPct = descent.averageGrade * 100;
     final maxPct = descent.maxGrade * 100;
     // Reuse the climb grade ramp — steepness is steepness regardless of
@@ -1976,7 +2000,7 @@ class _DescentTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Descent ${index + 1}',
+                        l10n.descentDefaultName(index + 1),
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -1997,8 +2021,8 @@ class _DescentTile extends StatelessWidget {
                 ),
                 Tooltip(
                   message: activity == ActivityType.trailRun
-                      ? 'Estimated knee impact'
-                      : 'Descent severity',
+                      ? l10n.descentKneeImpactTooltip
+                      : l10n.descentSeverityTooltip,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -2009,7 +2033,7 @@ class _DescentTile extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      category.label,
+                      category.localizedLabel(l10n),
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
@@ -2027,20 +2051,20 @@ class _DescentTile extends StatelessWidget {
                 _ClimbStat(
                   icon: Icons.straighten_rounded,
                   label: GeoUtils.formatDistance(descent.length),
-                  tooltip: 'Length',
+                  tooltip: l10n.commonLengthTooltip,
                 ),
                 const SizedBox(width: 6),
                 _ClimbStat(
                   icon: Icons.trending_down_rounded,
-                  label: '\u2212${descent.loss.round()} m',
-                  tooltip: 'Elevation loss',
+                  label: l10n.commonLossMeters(descent.loss.round()),
+                  tooltip: l10n.commonElevationLoss,
                   color: const Color(0xFFF97316),
                 ),
                 const SizedBox(width: 6),
                 _ClimbStat(
                   icon: Icons.show_chart_rounded,
                   label: '\u2212${avgPct.toStringAsFixed(1)}%',
-                  tooltip: 'Average descent grade',
+                  tooltip: l10n.descentAvgGradeTooltip,
                   color: gradeColor,
                 ),
               ],
@@ -2055,7 +2079,7 @@ class _DescentTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 3),
                 Text(
-                  'Max \u2212${maxPct.toStringAsFixed(1)}%',
+                  l10n.descentMaxGrade(maxPct.toStringAsFixed(1)),
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -2070,7 +2094,10 @@ class _DescentTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 3),
                 Text(
-                  '${descent.startElevation.round()} → ${descent.endElevation.round()} m',
+                  l10n.climbElevationRange(
+                    descent.startElevation.round(),
+                    descent.endElevation.round(),
+                  ),
                   style: TextStyle(
                     fontSize: 11,
                     color: AppTheme.textSecondary,
@@ -2123,29 +2150,28 @@ class SplitsList extends StatelessWidget {
     AppTheme.subscribe(context);
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final data = provider.data;
         if (data == null) {
-          return const _ClimbsEmpty(
+          return _ClimbsEmpty(
             icon: Icons.flag_rounded,
-            title: 'No waypoints',
-            subtitle: 'Load a GPX with waypoints to see a splits table.',
+            title: l10n.splitNoWaypointsTitle,
+            subtitle: l10n.splitNoDataHint,
           );
         }
         if (data.waypoints.isEmpty) {
-          return const _ClimbsEmpty(
+          return _ClimbsEmpty(
             icon: Icons.flag_rounded,
-            title: 'No waypoints',
-            subtitle:
-                'Add waypoints on the map or import them from Trace de Trail '
-                '(Tools menu).',
+            title: l10n.splitNoWaypointsTitle,
+            subtitle: l10n.splitNoWaypointsHint,
           );
         }
         final profile = provider.elevationProfile();
         if (profile.isEmpty) {
-          return const _ClimbsEmpty(
+          return _ClimbsEmpty(
             icon: Icons.flag_rounded,
-            title: 'No track',
-            subtitle: 'Splits need a track to project waypoints onto.',
+            title: l10n.splitNoTrackTitle,
+            subtitle: l10n.splitNoTrackHint,
           );
         }
 
@@ -2155,7 +2181,7 @@ class SplitsList extends StatelessWidget {
           if (nearest == null) continue;
           rows.add(
             _SplitRow(
-              name: _firstNonBlank(wpt.name) ?? _defaultName(wpt.type),
+              name: _firstNonBlank(wpt.name) ?? _defaultName(l10n, wpt.type),
               distance: wpt.trackDistance ?? nearest.distance,
               color: WaypointIcons.colorFor(wpt.type),
               icon: WaypointIcons.iconFor(wpt.type),
@@ -2176,12 +2202,12 @@ class SplitsList extends StatelessWidget {
                 border: Border(bottom: BorderSide(color: AppTheme.borderColor)),
               ),
               child: Row(
-                children: const [
+                children: [
                   Expanded(
                     flex: 5,
                     child: Text(
-                      'WAYPOINT',
-                      style: TextStyle(
+                      l10n.splitHeaderWaypoint,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
@@ -2192,9 +2218,9 @@ class SplitsList extends StatelessWidget {
                   SizedBox(
                     width: 58,
                     child: Text(
-                      'KM',
+                      l10n.splitHeaderKm,
                       textAlign: TextAlign.right,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
@@ -2202,13 +2228,13 @@ class SplitsList extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(width: 12),
+                  const SizedBox(width: 12),
                   SizedBox(
                     width: 58,
                     child: Text(
-                      'TO NEXT',
+                      l10n.splitHeaderToNext,
                       textAlign: TextAlign.right,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
@@ -2310,7 +2336,7 @@ class SplitsList extends StatelessWidget {
                                               ),
                                               const SizedBox(width: 3),
                                               Text(
-                                                'cutoff ${row.cutoff!}',
+                                                l10n.splitCutoff(row.cutoff!),
                                                 style: const TextStyle(
                                                   fontSize: 10.5,
                                                   color: Color(0xFFEF4444),
@@ -2376,32 +2402,23 @@ class SplitsList extends StatelessWidget {
   static String? _firstNonBlank(String? s) =>
       (s != null && s.trim().isNotEmpty) ? s.trim() : null;
 
-  static String _defaultName(WaypointType type) {
+  static String _defaultName(AppLocalizations l10n, WaypointType type) {
     switch (type) {
       case WaypointType.aidStation:
-        return 'Aid station';
-      case WaypointType.medical:
-        return 'Medical';
-      case WaypointType.water:
-        return 'Water';
-      case WaypointType.food:
-        return 'Food';
-      case WaypointType.summit:
-        return 'Summit';
-      case WaypointType.camp:
-        return 'Camp';
-      case WaypointType.parking:
-        return 'Parking';
-      case WaypointType.danger:
-        return 'Danger';
-      case WaypointType.info:
-        return 'Info';
-      case WaypointType.start:
-        return 'Start';
-      case WaypointType.finish:
-        return 'Finish';
+        return l10n.wptDefaultNameAidStation;
       case WaypointType.generic:
-        return 'Waypoint';
+        return l10n.wptDefaultNameGeneric;
+      case WaypointType.medical:
+      case WaypointType.water:
+      case WaypointType.food:
+      case WaypointType.summit:
+      case WaypointType.camp:
+      case WaypointType.parking:
+      case WaypointType.danger:
+      case WaypointType.info:
+      case WaypointType.start:
+      case WaypointType.finish:
+        return type.localizedLabel(l10n);
     }
   }
 }

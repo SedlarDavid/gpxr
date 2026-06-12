@@ -4,6 +4,33 @@ All notable changes to GPXR are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] — 2026-06-12
+
+### Added
+- **Czech localization with in-app language switcher**: the full UI
+  (219 strings, including proper Czech ICU plural forms) is now
+  available in Czech. Switch languages from the drawer's language
+  tile; the choice persists in `localStorage` across sessions.
+  English stays the default. Contributed by Tomáš Sláma
+  ([@slamatomas](https://github.com/slamatomas)) in
+  [#1](https://github.com/SedlarDavid/gpxr/pull/1) — the project's
+  first external contribution.
+- `CONTRIBUTORS.md` — see it for everyone who has helped.
+- Test coverage for the new locale machinery: `AppLocale`
+  init/toggle/persistence unit tests (via a new `LocalStore` seam
+  with an in-memory VM implementation), enum→label mapping tests for
+  all 33 localized enum cases in both languages, and an ARB parity
+  guard that fails CI when a key is missing a translation.
+
+### Changed
+- Enum display names are routed through `localizedLabel(l10n)`
+  extensions; the English `label` fields remain the data-layer
+  source for GPX `<sym>`/`<type>` round-tripping, which is matched
+  on import — waypoint and track *names* are freeform and may be
+  localized.
+- Default names for new waypoints ("Občerstvovací stanice 3") and
+  unnamed tracks ("Trasa 2") follow the active language.
+
 ## [1.7.0] — 2026-05-16
 
 ### Added
