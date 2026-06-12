@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../utils/elevation_profile.dart';
 import '../utils/geo_utils.dart';
 import '../utils/theme.dart';
@@ -71,6 +72,7 @@ class ElevationProfileChart extends StatelessWidget {
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
     if (profile.isEmpty || !profile.hasElevation) {
+      final l10n = context.l10n;
       return Container(
         height: height,
         alignment: Alignment.center,
@@ -79,7 +81,9 @@ class ElevationProfileChart extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
-          profile.isEmpty ? 'No track points' : 'No elevation data',
+          profile.isEmpty
+              ? l10n.profileNoTrackPoints
+              : l10n.climbNoElevationTitle,
           style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
         ),
       );

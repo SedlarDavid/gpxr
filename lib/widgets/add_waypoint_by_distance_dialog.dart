@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../l10n/enum_l10n.dart';
+import '../l10n/l10n.dart';
 import '../models/gpx_models.dart';
 import '../providers/gpx_provider.dart';
 import '../utils/theme.dart';
@@ -12,12 +14,13 @@ Future<void> showAddWaypointByDistanceDialog(
   BuildContext context,
   GpxProvider provider,
 ) async {
+  final l10n = context.l10n;
   final profile = provider.elevationProfile();
   if (profile.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Load a track first so we know where the km-marks are'),
-        backgroundColor: Color(0xFFF59E0B),
+      SnackBar(
+        content: Text(l10n.wptAddByKmNoTrack),
+        backgroundColor: const Color(0xFFF59E0B),
       ),
     );
     return;
@@ -33,9 +36,9 @@ Future<void> showAddWaypointByDistanceDialog(
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setDialogState) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text(
-          'Add waypoint by km',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l10n.wptAddByKmTitle,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         content: SizedBox(
           width: 360,
@@ -44,7 +47,7 @@ Future<void> showAddWaypointByDistanceDialog(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Track length: ${totalKm.toStringAsFixed(2)} km',
+                l10n.wptAddByKmTrackLength(totalKm.toStringAsFixed(2)),
                 style: TextStyle(fontSize: 12, color: AppTheme.textSecondary),
               ),
               const SizedBox(height: 12),
@@ -54,26 +57,31 @@ Future<void> showAddWaypointByDistanceDialog(
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                decoration: const InputDecoration(
-                  labelText: 'Distance (km)',
-                  hintText: 'e.g. 12.5',
+                decoration: InputDecoration(
+                  labelText: l10n.wptDistanceLabel,
+                  hintText: l10n.wptDistanceHint,
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: nameController,
-                decoration: const InputDecoration(labelText: 'Name (optional)'),
+                decoration: InputDecoration(
+                  labelText: l10n.wptNameOptionalLabel,
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: cutoffController,
-                decoration: const InputDecoration(
-                  labelText: 'Cutoff (optional)',
-                  hintText: '12:30 or 4:15:00',
+                decoration: InputDecoration(
+                  labelText: l10n.wptCutoffLabel,
+                  hintText: l10n.wptCutoffHint,
                 ),
               ),
               const SizedBox(height: 16),
-              Text('Type', style: Theme.of(ctx).textTheme.labelMedium),
+              Text(
+                l10n.wptTypeLabel,
+                style: Theme.of(ctx).textTheme.labelMedium,
+              ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 6,
@@ -82,7 +90,7 @@ Future<void> showAddWaypointByDistanceDialog(
                   final isActive = type == selectedType;
                   return FilterChip(
                     selected: isActive,
-                    label: Text(type.label),
+                    label: Text(type.localizedLabel(l10n)),
                     onSelected: (_) =>
                         setDialogState(() => selectedType = type),
                   );
@@ -94,11 +102,11 @@ Future<void> showAddWaypointByDistanceDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Add'),
+            child: Text(l10n.commonAdd),
           ),
         ],
       ),
@@ -108,9 +116,9 @@ Future<void> showAddWaypointByDistanceDialog(
   final km = double.tryParse(kmController.text.replaceAll(',', '.'));
   if (km == null) {
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid distance in km')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.errorInvalidDistanceKm)));
     }
     return;
   }

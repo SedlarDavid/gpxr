@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../utils/theme.dart';
 import '../widgets/map_view.dart';
 import '../widgets/sidebar.dart';
@@ -254,7 +255,9 @@ class _MobileSidebarPanel extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          expanded ? 'Hide details' : 'Route details',
+                          expanded
+                              ? context.l10n.trackHideDetails
+                              : context.l10n.trackRouteDetails,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,

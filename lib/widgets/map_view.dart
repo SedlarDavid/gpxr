@@ -7,6 +7,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_cancellable_tile_provider/flutter_map_cancellable_tile_provider.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
+import '../l10n/enum_l10n.dart';
+import '../l10n/l10n.dart';
 import '../models/gpx_models.dart';
 import '../providers/gpx_provider.dart';
 import '../utils/elevation_profile.dart';
@@ -282,6 +284,7 @@ class _MapViewState extends State<MapView> {
 
   void _showAddWaypointDialog(LatLng latLng) {
     final provider = context.read<GpxProvider>();
+    final l10n = context.l10n;
     final nameController = TextEditingController();
     final cutoffController = TextEditingController();
     WaypointType selectedType = provider.selectedWaypointType;
@@ -293,9 +296,9 @@ class _MapViewState extends State<MapView> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text(
-            'Add Waypoint',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          title: Text(
+            l10n.dialogAddWaypointTitle,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           content: SizedBox(
             width: 360,
@@ -305,22 +308,25 @@ class _MapViewState extends State<MapView> {
               children: [
                 TextField(
                   controller: nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Name',
-                    hintText: 'e.g. Aid Station 1',
+                  decoration: InputDecoration(
+                    labelText: l10n.commonNameLabel,
+                    hintText: l10n.wptNameHint,
                   ),
                   autofocus: true,
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: cutoffController,
-                  decoration: const InputDecoration(
-                    labelText: 'Cutoff (optional)',
-                    hintText: '12:30 or 4:15:00',
+                  decoration: InputDecoration(
+                    labelText: l10n.wptCutoffLabel,
+                    hintText: l10n.wptCutoffHint,
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Type', style: Theme.of(ctx).textTheme.labelMedium),
+                Text(
+                  l10n.wptTypeLabel,
+                  style: Theme.of(ctx).textTheme.labelMedium,
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 6,
@@ -340,7 +346,7 @@ class _MapViewState extends State<MapView> {
                                 : AppTheme.textSecondary,
                           ),
                           const SizedBox(width: 4),
-                          Text(type.label),
+                          Text(type.localizedLabel(l10n)),
                         ],
                       ),
                       onSelected: (_) {
@@ -355,12 +361,15 @@ class _MapViewState extends State<MapView> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(l10n.commonCancel),
             ),
             FilledButton(
               onPressed: () {
                 final name = nameController.text.isEmpty
-                    ? '${selectedType.label} ${provider.data!.waypoints.length + 1}'
+                    ? l10n.wptDefaultName(
+                        selectedType.label,
+                        provider.data!.waypoints.length + 1,
+                      )
                     : nameController.text;
                 final cutoff = cutoffController.text.trim();
                 provider.addWaypoint(
@@ -371,7 +380,7 @@ class _MapViewState extends State<MapView> {
                 );
                 Navigator.pop(ctx);
               },
-              child: const Text('Add'),
+              child: Text(l10n.commonAdd),
             ),
           ],
         ),
@@ -384,6 +393,7 @@ class _MapViewState extends State<MapView> {
     AppTheme.subscribe(context);
     return Consumer<GpxProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final data = provider.data;
         final allPoints = data?.allLinePoints ?? [];
         final cursorStyle = _cursorForMode(provider.editMode);
@@ -601,20 +611,20 @@ class _MapViewState extends State<MapView> {
                     if (data != null && allPoints.isNotEmpty) ...[
                       _MapButton(
                         icon: Icons.fit_screen_rounded,
-                        tooltip: 'Fit to route',
+                        tooltip: l10n.mapFitToRoute,
                         onTap: () => _fitBounds(data),
                       ),
                       const SizedBox(height: 8),
                     ],
                     _MapButton(
                       icon: Icons.add_rounded,
-                      tooltip: 'Zoom in',
+                      tooltip: l10n.mapZoomIn,
                       onTap: () => _zoomBy(1),
                     ),
                     const SizedBox(height: 8),
                     _MapButton(
                       icon: Icons.remove_rounded,
-                      tooltip: 'Zoom out',
+                      tooltip: l10n.mapZoomOut,
                       onTap: () => _zoomBy(-1),
                     ),
                   ],
@@ -684,7 +694,7 @@ class _MapViewState extends State<MapView> {
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
-                                      'by km',
+                                      l10n.mapAddByKm,
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
@@ -805,6 +815,7 @@ class _MapViewState extends State<MapView> {
   }
 
   Widget _buildStartFinishMarkers(ElevationProfile profile) {
+    final l10n = context.l10n;
     final markers = <Marker>[];
     if (profile.points.isNotEmpty) {
       markers.add(
@@ -817,7 +828,7 @@ class _MapViewState extends State<MapView> {
             child: _EndpointBadge(
               color: const Color(0xFF22C55E),
               icon: Icons.play_arrow_rounded,
-              tooltip: 'Start',
+              tooltip: l10n.wptTypeStart,
             ),
           ),
         ),
@@ -834,7 +845,7 @@ class _MapViewState extends State<MapView> {
             child: _EndpointBadge(
               color: const Color(0xFFEF4444),
               icon: Icons.flag_rounded,
-              tooltip: 'Finish',
+              tooltip: l10n.wptTypeFinish,
             ),
           ),
         ),
@@ -1114,15 +1125,16 @@ class _MapViewState extends State<MapView> {
   }
 
   String _labelForMode(EditMode mode) {
+    final l10n = context.l10n;
     switch (mode) {
       case EditMode.view:
-        return 'View mode';
+        return l10n.mapModeView;
       case EditMode.addPoint:
-        return 'Click map to add track point';
+        return l10n.mapModeAddPoint;
       case EditMode.addWaypoint:
-        return 'Click map to add waypoint';
+        return l10n.mapModeAddWaypoint;
       case EditMode.deletePoint:
-        return 'Click a point to delete it';
+        return l10n.mapModeDeletePoint;
     }
   }
 }
@@ -1155,6 +1167,7 @@ class _RouteColorButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return Material(
       color: AppTheme.cardColor,
       borderRadius: BorderRadius.circular(8),
@@ -1163,7 +1176,7 @@ class _RouteColorButton extends StatelessWidget {
         width: 36,
         height: 36,
         child: PopupMenuButton<Color>(
-          tooltip: 'Route color',
+          tooltip: l10n.mapRouteColor,
           padding: EdgeInsets.zero,
           position: PopupMenuPosition.under,
           offset: const Offset(-160, 0),
@@ -1173,7 +1186,7 @@ class _RouteColorButton extends StatelessWidget {
               enabled: false,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Text(
-                'Route color',
+                l10n.mapRouteColor,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -1264,6 +1277,7 @@ class _LayerMenuButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     return Material(
       color: AppTheme.cardColor,
       borderRadius: BorderRadius.circular(8),
@@ -1272,7 +1286,7 @@ class _LayerMenuButton extends StatelessWidget {
         width: 36,
         height: 36,
         child: PopupMenuButton<_MapLayer>(
-          tooltip: 'Map style',
+          tooltip: l10n.mapStyleTooltip,
           padding: EdgeInsets.zero,
           position: PopupMenuPosition.under,
           offset: const Offset(-160, 0),
@@ -1286,16 +1300,14 @@ class _LayerMenuButton extends StatelessWidget {
             CheckedPopupMenuItem<_MapLayer>(
               value: _MapLayer.standard,
               checked: current == _MapLayer.standard,
-              child: const Text('Topographic (OpenTopoMap)'),
+              child: Text(l10n.mapLayerTopographic),
             ),
             CheckedPopupMenuItem<_MapLayer>(
               value: _MapLayer.outdoor,
               checked: current == _MapLayer.outdoor,
               enabled: mapyEnabled,
               child: Text(
-                mapyEnabled
-                    ? 'Outdoor (Mapy.com)'
-                    : 'Outdoor (Mapy.com) — API key missing',
+                mapyEnabled ? l10n.mapLayerOutdoor : l10n.mapLayerOutdoorNoKey,
               ),
             ),
           ],
@@ -1429,7 +1441,7 @@ class _HoverTooltip extends StatelessWidget {
                             Text(
                               elevation != null
                                   ? '${elevation!.round()} m'
-                                  : 'No elevation',
+                                  : context.l10n.mapHoverNoElevation,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: AppTheme.textSecondary,

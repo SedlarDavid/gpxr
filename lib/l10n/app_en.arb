@@ -1,0 +1,1069 @@
+{
+  "@@locale": "en",
+  "activityBike": "Bike",
+  "@activityBike": {
+    "description": "ActivityType.label rendered in the activity popup menu items and the collapsed toolbar button. Literal is DEFINED in gpx"
+  },
+  "activityTrailRun": "Trail run",
+  "@activityTrailRun": {
+    "description": "ActivityType.label rendered in the activity popup menu items and the collapsed toolbar button. Literal is DEFINED in gpx"
+  },
+  "appTitle": "GPXR - GPX Route Editor",
+  "@appTitle": {
+    "description": "browser tab title"
+  },
+  "climbAvgGradeTooltip": "Average grade",
+  "@climbAvgGradeTooltip": {
+    "description": "tooltip on average grade stat in climb tile"
+  },
+  "climbCategoryBrutal": "Brutal",
+  "@climbCategoryBrutal": {
+    "description": "ClimbCategory.label; hardest trail-running climb difficulty badge (trail run activity)"
+  },
+  "climbCategoryCat1": "Cat 1",
+  "@climbCategoryCat1": {
+    "description": "ClimbCategory.label; cycling climb category badge in sidebar climbs list / profile chips (bike activity)"
+  },
+  "climbCategoryCat2": "Cat 2",
+  "@climbCategoryCat2": {
+    "description": "ClimbCategory.label; cycling climb category badge in sidebar climbs list / profile chips (bike activity)"
+  },
+  "climbCategoryCat3": "Cat 3",
+  "@climbCategoryCat3": {
+    "description": "ClimbCategory.label; cycling climb category badge in sidebar climbs list / profile chips (bike activity)"
+  },
+  "climbCategoryCat4": "Cat 4",
+  "@climbCategoryCat4": {
+    "description": "ClimbCategory.label enum display label; cycling climb category badge shown in the sidebar climbs list (sidebar.dart:1694"
+  },
+  "climbCategoryEasy": "Easy",
+  "@climbCategoryEasy": {
+    "description": "ClimbCategory.label; trail-running climb difficulty badge in sidebar climbs list / profile chips (trail run activity). C"
+  },
+  "climbCategoryHard": "Hard",
+  "@climbCategoryHard": {
+    "description": "ClimbCategory.label; trail-running climb difficulty badge (trail run activity). Neuter form for \"stoupání\""
+  },
+  "climbCategoryHc": "HC",
+  "@climbCategoryHc": {
+    "description": "ClimbCategory.label; hardest cycling category badge (hors categorie). Standard cycling jargon — stays \"HC\" in Czech per "
+  },
+  "climbCategoryModerate": "Moderate",
+  "@climbCategoryModerate": {
+    "description": "ClimbCategory.label; trail-running climb difficulty badge (trail run activity)"
+  },
+  "climbCategoryVeryHard": "Very hard",
+  "@climbCategoryVeryHard": {
+    "description": "ClimbCategory.label; trail-running climb difficulty badge (trail run activity). Neuter form for \"stoupání\""
+  },
+  "climbDefaultName": "Climb {number}",
+  "@climbDefaultName": {
+    "description": "generated climb title in climb tile",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "climbElevationRange": "{start} → {end} m",
+  "@climbElevationRange": {
+    "description": "climb/descent tile footer: start→end elevation with meters unit",
+    "placeholders": {
+      "start": {
+        "type": "int",
+        "example": "420"
+      },
+      "end": {
+        "type": "int",
+        "example": "1850"
+      }
+    }
+  },
+  "climbEmptyHint": "This track is relatively flat — climbs under 30 m gain or 300 m length are ignored.",
+  "@climbEmptyHint": {
+    "description": "Climbs tab empty-state subtitle explaining detection thresholds"
+  },
+  "climbEmptyTitle": "No significant climbs",
+  "@climbEmptyTitle": {
+    "description": "Climbs tab empty-state title when no climbs detected"
+  },
+  "climbMaxGrade": "Max {grade}%",
+  "@climbMaxGrade": {
+    "description": "climb tile footer: max grade; number pre-formatted with toStringAsFixed(1)",
+    "placeholders": {
+      "grade": {
+        "type": "String",
+        "example": "18.5"
+      }
+    }
+  },
+  "climbNoElevationHint": "Import a GPX with elevation to see climb analysis.",
+  "@climbNoElevationHint": {
+    "description": "Climbs tab empty-state subtitle"
+  },
+  "climbNoElevationTitle": "No elevation data",
+  "@climbNoElevationTitle": {
+    "description": "Climbs tab empty-state title when profile has no elevation"
+  },
+  "commonAdd": "Add",
+  "@commonAdd": {
+    "description": "Confirm FilledButton in the Add Waypoint dialog (shared verb)"
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "dialog cancel button (route name, track color, rename track, remove track, edit waypoint)"
+  },
+  "commonDescriptionLabel": "Description",
+  "@commonDescriptionLabel": {
+    "description": "TextField labelText in edit waypoint dialog"
+  },
+  "commonElevationGain": "Elevation gain",
+  "@commonElevationGain": {
+    "description": "tooltip on gain stat chips (route stats, track tile, climb tile)"
+  },
+  "commonElevationLoss": "Elevation loss",
+  "@commonElevationLoss": {
+    "description": "tooltip on loss stat chips (route stats, track tile, descent tile)"
+  },
+  "commonGainMeters": "+{value} m",
+  "@commonGainMeters": {
+    "description": "stat chip label: elevation gain with plus sign and meters unit (track tile, climb tile)",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "850"
+      }
+    }
+  },
+  "commonImport": "Import",
+  "@commonImport": {
+    "description": "FilledButton confirming the Trace de Trail URL dialog"
+  },
+  "commonLengthTooltip": "Length",
+  "@commonLengthTooltip": {
+    "description": "tooltip on length stat in climb tile and descent tile"
+  },
+  "commonLossMeters": "−{value} m",
+  "@commonLossMeters": {
+    "description": "stat chip label: elevation loss with U+2212 minus and meters unit (track tile, descent tile)",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "850"
+      }
+    }
+  },
+  "commonNameLabel": "Name",
+  "@commonNameLabel": {
+    "description": "TextField labelText in edit waypoint dialog"
+  },
+  "commonRemove": "Remove",
+  "@commonRemove": {
+    "description": "destructive confirm button in remove-track dialog"
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "dialog confirm button (route name, rename track, edit waypoint)"
+  },
+  "commonSkip": "Skip",
+  "@commonSkip": {
+    "description": "TextButton declining the Trace de Trail enrichment dialog"
+  },
+  "descentAvgGradeTooltip": "Average descent grade",
+  "@descentAvgGradeTooltip": {
+    "description": "tooltip on average grade stat in descent tile"
+  },
+  "descentDefaultName": "Descent {number}",
+  "@descentDefaultName": {
+    "description": "generated descent title in descent tile",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "descentEmptyHint": "This track is relatively flat — descents under 30 m loss or 300 m length are ignored.",
+  "@descentEmptyHint": {
+    "description": "Descents tab empty-state subtitle explaining detection thresholds"
+  },
+  "descentEmptyTitle": "No significant descents",
+  "@descentEmptyTitle": {
+    "description": "Descents tab empty-state title when no descents detected"
+  },
+  "descentKneeImpactTooltip": "Estimated knee impact",
+  "@descentKneeImpactTooltip": {
+    "description": "tooltip on descent category badge when activity is trail run (ternary)"
+  },
+  "descentMaxGrade": "Max −{grade}%",
+  "@descentMaxGrade": {
+    "description": "descent tile footer: max grade with U+2212 minus; number pre-formatted with toStringAsFixed(1)",
+    "placeholders": {
+      "grade": {
+        "type": "String",
+        "example": "22.4"
+      }
+    }
+  },
+  "descentNoElevationHint": "Import a GPX with elevation to see descent analysis.",
+  "@descentNoElevationHint": {
+    "description": "Descents tab empty-state subtitle"
+  },
+  "descentSeverityTooltip": "Descent severity",
+  "@descentSeverityTooltip": {
+    "description": "tooltip on descent category badge when activity is bike (ternary)"
+  },
+  "dialogAddWaypointTitle": "Add Waypoint",
+  "@dialogAddWaypointTitle": {
+    "description": "AlertDialog title shown when clicking the map in add-waypoint mode"
+  },
+  "dialogCreateNewButton": "Create New",
+  "@dialogCreateNewButton": {
+    "description": "FilledButton confirming the New Route dialog"
+  },
+  "dialogEditWaypointTitle": "Edit Waypoint",
+  "@dialogEditWaypointTitle": {
+    "description": "dialog title: edit waypoint"
+  },
+  "dialogImportTraceDeTrailBody": "Trace de Trail's downloadable GPX doesn't include aid stations or checkpoints. Paste the race page URL to pull them in and snap them onto your track.",
+  "@dialogImportTraceDeTrailBody": {
+    "description": "AlertDialog body of the manual Trace de Trail import dialog"
+  },
+  "dialogImportTraceDeTrailTitle": "Import waypoints from Trace de Trail",
+  "@dialogImportTraceDeTrailTitle": {
+    "description": "AlertDialog title of the manual URL-entry import dialog"
+  },
+  "dialogImportWaypointsButton": "Import waypoints",
+  "@dialogImportWaypointsButton": {
+    "description": "FilledButton accepting the Trace de Trail enrichment dialog"
+  },
+  "dialogNewRouteBody": "Create a new empty route? Unsaved changes will be lost.",
+  "@dialogNewRouteBody": {
+    "description": "AlertDialog body of the New Route confirmation"
+  },
+  "dialogNewRouteTitle": "New Route",
+  "@dialogNewRouteTitle": {
+    "description": "AlertDialog title confirming replacement of unsaved work"
+  },
+  "dialogRacePageUrlLabel": "Race page URL",
+  "@dialogRacePageUrlLabel": {
+    "description": "TextField labelText in the Trace de Trail URL dialog"
+  },
+  "dialogRemoveTrackBody": "Remove \"{name}\" from this view? This does not affect the original GPX file on disk.",
+  "@dialogRemoveTrackBody": {
+    "description": "confirm dialog body: remove track; track name interpolated inside quotes",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Track 1"
+      }
+    }
+  },
+  "dialogRemoveTrackTitle": "Remove track?",
+  "@dialogRemoveTrackTitle": {
+    "description": "confirm dialog title: remove track"
+  },
+  "dialogRouteNameHint": "Enter route name",
+  "@dialogRouteNameHint": {
+    "description": "TextField hintText in route name dialog"
+  },
+  "dialogRouteNameTitle": "Route Name",
+  "@dialogRouteNameTitle": {
+    "description": "dialog title: edit route name"
+  },
+  "dialogTraceDeTrailDetectedBody": "This GPX was exported from Trace de Trail, which strips the waypoints (aid stations, medical points, checkpoints, time controls…) when you download it. We can fetch them straight from the race page and snap them onto your track.",
+  "@dialogTraceDeTrailDetectedBody": {
+    "description": "AlertDialog body explaining the enrichment offer; the source URL is shown below it as data (SelectableText, line 689)"
+  },
+  "dialogTraceDeTrailDetectedTitle": "Trace de Trail detected",
+  "@dialogTraceDeTrailDetectedTitle": {
+    "description": "AlertDialog title shown after import when GPX source URL is a Trace de Trail race page"
+  },
+  "dialogTrackColorTitle": "Track color",
+  "@dialogTrackColorTitle": {
+    "description": "dialog title: track color picker"
+  },
+  "dialogTrackNameHint": "Track name",
+  "@dialogTrackNameHint": {
+    "description": "TextField hintText in rename track dialog"
+  },
+  "drawerAddByKm": "Add by km…",
+  "@drawerAddByKm": {
+    "description": "drawer menu item (Waypoints section), opens add-waypoint-by-distance dialog"
+  },
+  "drawerAutoCreateFromClimbs": "Auto-create from climbs",
+  "@drawerAutoCreateFromClimbs": {
+    "description": "drawer menu item (Waypoints section)"
+  },
+  "drawerExportFit": "Export FIT (Garmin course)",
+  "@drawerExportFit": {
+    "description": "drawer menu item (File section); 'Garmin' brand and 'FIT' format stay untranslated inside the message"
+  },
+  "drawerExportGpx": "Export GPX",
+  "@drawerExportGpx": {
+    "description": "drawer menu item (File section), disabled when no data loaded"
+  },
+  "drawerExportTcx": "Export TCX (legacy)",
+  "@drawerExportTcx": {
+    "description": "drawer menu item (File section)"
+  },
+  "drawerImportFromTraceDeTrail": "Import from Trace de Trail…",
+  "@drawerImportFromTraceDeTrail": {
+    "description": "drawer menu item (Waypoints section); 'Trace de Trail' is a product name, keep"
+  },
+  "drawerImportGpx": "Import GPX…",
+  "@drawerImportGpx": {
+    "description": "drawer menu item (File section); 'GPX' is a format name, keep"
+  },
+  "drawerLanguage": "Language",
+  "@drawerLanguage": {
+    "description": "drawer language tile"
+  },
+  "drawerMergeGpx": "Merge GPX…",
+  "@drawerMergeGpx": {
+    "description": "drawer menu item (File section), disabled when no data loaded"
+  },
+  "drawerNewRoute": "New route",
+  "@drawerNewRoute": {
+    "description": "drawer menu item (File section)"
+  },
+  "drawerRequestFeature": "Request a feature",
+  "@drawerRequestFeature": {
+    "description": "drawer menu item below divider; opens GitHub issue in new tab"
+  },
+  "drawerReverseDirection": "Reverse direction",
+  "@drawerReverseDirection": {
+    "description": "drawer menu item (Route section)"
+  },
+  "drawerSectionFile": "File",
+  "@drawerSectionFile": {
+    "description": "drawer section header; rendered via label.toUpperCase() at line 404"
+  },
+  "drawerSectionRoute": "Route",
+  "@drawerSectionRoute": {
+    "description": "drawer section header; rendered uppercased at line 404"
+  },
+  "errorExportFailed": "Failed to export: {error}",
+  "@errorExportFailed": {
+    "description": "red SnackBar in GPX export catch block",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "StateError: no track"
+      }
+    }
+  },
+  "errorExportFitFailed": "Failed to export FIT: {error}",
+  "@errorExportFitFailed": {
+    "description": "red SnackBar in FIT export catch block",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "StateError: no track"
+      }
+    }
+  },
+  "errorExportTcxFailed": "Failed to export TCX: {error}",
+  "@errorExportTcxFailed": {
+    "description": "red SnackBar in TCX export catch block",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "StateError: no track"
+      }
+    }
+  },
+  "errorImportFailed": "Failed to import file: {error}",
+  "@errorImportFailed": {
+    "description": "red SnackBar in catch block of the import flow; interpolates exception toString",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FormatException: invalid XML"
+      }
+    }
+  },
+  "errorInvalidDistanceKm": "Enter a valid distance in km",
+  "@errorInvalidDistanceKm": {
+    "description": "Error SnackBar shown after confirm when the distance input cannot be parsed as a number"
+  },
+  "errorMergeFailed": "Failed to merge file: {error}",
+  "@errorMergeFailed": {
+    "description": "red SnackBar in catch block of the merge flow",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FormatException: invalid XML"
+      }
+    }
+  },
+  "exportFitSuccess": "FIT course exported — upload to Garmin Connect → Training → Courses → Import",
+  "@exportFitSuccess": {
+    "description": "green SnackBar (4 s) after FIT download; 'Training → Courses → Import' is a Garmin Connect menu path — Czech should matc"
+  },
+  "exportGpxSuccess": "GPX file exported successfully",
+  "@exportGpxSuccess": {
+    "description": "green SnackBar after GPX download is triggered"
+  },
+  "exportTcxSuccess": "TCX file exported — upload to Garmin Connect as course",
+  "@exportTcxSuccess": {
+    "description": "green SnackBar (3 s) after TCX download"
+  },
+  "importErrorFailed": "Import failed: {message}",
+  "@importErrorFailed": {
+    "description": "red SnackBar after Trace de Trail fetch error; message comes from TraceDeTrailImportException.message or error.toString(",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Page not reachable"
+      }
+    }
+  },
+  "importMergedSummary": "{trackCount, plural, one{Merged {trackCount} track from {fileCount, plural, one{{fileCount} file} other{{fileCount} files}}} other{Merged {trackCount} tracks from {fileCount, plural, one{{fileCount} file} other{{fileCount} files}}}}",
+  "@importMergedSummary": {
+    "description": "green SnackBar after merge; original has TWO hand-rolled plurals ('track(s)' and 'file(s)') concatenated across adjacent",
+    "placeholders": {
+      "trackCount": {
+        "type": "int",
+        "example": "3"
+      },
+      "fileCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "importNoWaypointsFound": "No waypoints found on that page",
+  "@importNoWaypointsFound": {
+    "description": "amber SnackBar when the Trace de Trail page yielded zero waypoints"
+  },
+  "importWaypointsImported": "{count, plural, one{Imported {count} waypoint} other{Imported {count} waypoints}}",
+  "@importWaypointsImported": {
+    "description": "green SnackBar after successful Trace de Trail import; currently hand-rolled English plural",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "languageCzech": "Čeština",
+  "@languageCzech": {
+    "description": "language name, never translated"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "language name, never translated"
+  },
+  "loadingFetchingTraceDeTrail": "Fetching waypoints from Trace de Trail…",
+  "@loadingFetchingTraceDeTrail": {
+    "description": "blocking loading-dialog text while the network fetch runs"
+  },
+  "loadingGeneric": "Loading…",
+  "@loadingGeneric": {
+    "description": "default message of _LoadingController's ValueNotifier; visible only if show() is somehow reached without a message, but "
+  },
+  "loadingMergingFile": "Merging {fileName}…",
+  "@loadingMergingFile": {
+    "description": "loading-dialog phase text when merging a single GPX file",
+    "placeholders": {
+      "fileName": {
+        "type": "String",
+        "example": "stage2.gpx"
+      }
+    }
+  },
+  "loadingMergingFileOfTotal": "Merging {current} of {total}: {fileName}…",
+  "@loadingMergingFileOfTotal": {
+    "description": "loading-dialog phase text during multi-file merge; line 621 hardcodes current=1",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      },
+      "fileName": {
+        "type": "String",
+        "example": "stage3.gpx"
+      }
+    }
+  },
+  "loadingOpeningFile": "Opening file…",
+  "@loadingOpeningFile": {
+    "description": "loading-dialog phase text while the OS file picker is open (import and merge flows)"
+  },
+  "loadingParsingFile": "Parsing {fileName}…",
+  "@loadingParsingFile": {
+    "description": "loading-dialog phase text when importing a single GPX file",
+    "placeholders": {
+      "fileName": {
+        "type": "String",
+        "example": "race.gpx"
+      }
+    }
+  },
+  "loadingParsingFileOfTotal": "Parsing {current} of {total}: {fileName}…",
+  "@loadingParsingFileOfTotal": {
+    "description": "loading-dialog phase text during multi-file import; line 543 hardcodes current=1, line 549 uses i+1",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "4"
+      },
+      "fileName": {
+        "type": "String",
+        "example": "day2.gpx"
+      }
+    }
+  },
+  "loadingReadingFile": "Reading file…",
+  "@loadingReadingFile": {
+    "description": "loading-dialog phase text during file_picker byte read (import and merge flows)"
+  },
+  "mapAddByKm": "by km",
+  "@mapAddByKm": {
+    "description": "Small pill button inside the edit-mode banner (add-waypoint mode); opens the add-waypoint-by-distance dialog"
+  },
+  "mapFitToRoute": "Fit to route",
+  "@mapFitToRoute": {
+    "description": "Tooltip on the fit-screen map control button (bottom right)"
+  },
+  "mapHoverNoElevation": "No elevation",
+  "@mapHoverNoElevation": {
+    "description": "Fallback text in the hover tooltip when the sampled track point has no elevation value"
+  },
+  "mapLayerOutdoor": "Outdoor (Mapy.com)",
+  "@mapLayerOutdoor": {
+    "description": "CheckedPopupMenuItem label in the map layer menu when MAPY_API_KEY is configured; 'Mapy.com' brand stays verbatim"
+  },
+  "mapLayerOutdoorNoKey": "Outdoor (Mapy.com) — API key missing",
+  "@mapLayerOutdoorNoKey": {
+    "description": "Disabled CheckedPopupMenuItem label in the map layer menu when MAPY_API_KEY is not configured"
+  },
+  "mapLayerTopographic": "Topographic (OpenTopoMap)",
+  "@mapLayerTopographic": {
+    "description": "CheckedPopupMenuItem label in the map layer menu; 'OpenTopoMap' brand stays verbatim"
+  },
+  "mapModeAddPoint": "Click map to add track point",
+  "@mapModeAddPoint": {
+    "description": "Edit-mode indicator banner text at top of map (EditMode.addPoint)"
+  },
+  "mapModeAddWaypoint": "Click map to add waypoint",
+  "@mapModeAddWaypoint": {
+    "description": "Edit-mode indicator banner text at top of map (EditMode.addWaypoint)"
+  },
+  "mapModeDeletePoint": "Click a point to delete it",
+  "@mapModeDeletePoint": {
+    "description": "Edit-mode indicator banner text at top of map (EditMode.deletePoint)"
+  },
+  "mapModeView": "View mode",
+  "@mapModeView": {
+    "description": "Edit-mode indicator banner text at top of map (EditMode.view)"
+  },
+  "mapRouteColor": "Route color",
+  "@mapRouteColor": {
+    "description": "PopupMenuButton tooltip (1166) and disabled menu header item (1176) of the route color picker — single key reused"
+  },
+  "mapStyleTooltip": "Map style",
+  "@mapStyleTooltip": {
+    "description": "PopupMenuButton tooltip on the map layer switcher button"
+  },
+  "mapZoomIn": "Zoom in",
+  "@mapZoomIn": {
+    "description": "Tooltip on the + map control button (bottom right)"
+  },
+  "mapZoomOut": "Zoom out",
+  "@mapZoomOut": {
+    "description": "Tooltip on the - map control button (bottom right)"
+  },
+  "profileHoverHint": "Hover or drag the chart to inspect",
+  "@profileHoverHint": {
+    "description": "Right-aligned hint text in the hover readout strip below the chart."
+  },
+  "profileNoDistancePlaceholder": "— km",
+  "@profileNoDistancePlaceholder": {
+    "description": "Hover readout strip below the chart: distance slot when nothing is hovered (em dash + unit). Identical in Czech; keyed s"
+  },
+  "profileNoElevationPlaceholder": "— m",
+  "@profileNoElevationPlaceholder": {
+    "description": "Hover readout strip: elevation slot when nothing is hovered or elevation is missing. Identical in Czech."
+  },
+  "profileNoTrackPoints": "No track points",
+  "@profileNoTrackPoints": {
+    "description": "Empty-state text centered in the chart container when the elevation profile has no track points (profile.isEmpty branch "
+  },
+  "profileOpenDetailTooltip": "Open profile detail",
+  "@profileOpenDetailTooltip": {
+    "description": "tooltip on expand button over the elevation profile chart"
+  },
+  "profileTitle": "Elevation profile",
+  "@profileTitle": {
+    "description": "AppBar title of the full-screen profile detail view. Used twice: as the title of the defensive no-data Scaffold (line 58"
+  },
+  "splitCutoff": "cutoff {time}",
+  "@splitCutoff": {
+    "description": "splits table row sub-label showing race cutoff time",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "12:30"
+      }
+    }
+  },
+  "splitHeaderKm": "KM",
+  "@splitHeaderKm": {
+    "description": "splits table column header: cumulative distance"
+  },
+  "splitHeaderToNext": "TO NEXT",
+  "@splitHeaderToNext": {
+    "description": "splits table column header: leg distance to next waypoint"
+  },
+  "splitHeaderWaypoint": "WAYPOINT",
+  "@splitHeaderWaypoint": {
+    "description": "splits table column header (uppercase styling baked into the string)"
+  },
+  "splitNoDataHint": "Load a GPX with waypoints to see a splits table.",
+  "@splitNoDataHint": {
+    "description": "Splits tab empty-state subtitle when data is null"
+  },
+  "splitNoTrackHint": "Splits need a track to project waypoints onto.",
+  "@splitNoTrackHint": {
+    "description": "Splits tab empty-state subtitle"
+  },
+  "splitNoTrackTitle": "No track",
+  "@splitNoTrackTitle": {
+    "description": "Splits tab empty-state title when there is no track to project onto"
+  },
+  "splitNoWaypointsHint": "Add waypoints on the map or import them from Trace de Trail (Tools menu).",
+  "@splitNoWaypointsHint": {
+    "description": "Splits tab empty-state subtitle when waypoints list is empty; 'Trace de Trail' is a product name, keep as-is; 'Tools men"
+  },
+  "splitNoWaypointsTitle": "No waypoints",
+  "@splitNoWaypointsTitle": {
+    "description": "Splits tab empty-state title (no data / no waypoints branches)"
+  },
+  "tabClimbs": "Climbs",
+  "@tabClimbs": {
+    "description": "sidebar tab title"
+  },
+  "tabDescents": "Descents",
+  "@tabDescents": {
+    "description": "sidebar tab title"
+  },
+  "tabPoints": "Points",
+  "@tabPoints": {
+    "description": "sidebar tab title (track points list)"
+  },
+  "tabSplits": "Splits",
+  "@tabSplits": {
+    "description": "sidebar tab title"
+  },
+  "tabTracks": "Tracks",
+  "@tabTracks": {
+    "description": "sidebar tab title"
+  },
+  "tabWaypoints": "Waypoints",
+  "@tabWaypoints": {
+    "description": "sidebar tab title"
+  },
+  "toolbarActivityTooltip": "Activity type — drives climb grading and grade colors. Trail running uses steeper thresholds than cycling.",
+  "@toolbarActivityTooltip": {
+    "description": "tooltip wrapping the activity-type popup menu button in the toolbar"
+  },
+  "toolbarCheckTrackPts": "Track pts",
+  "@toolbarCheckTrackPts": {
+    "description": "visibility checkbox label in toolbar (abbreviated); also interpolated into the Show/Hide tooltip at line 1257"
+  },
+  "toolbarMenuTooltip": "Menu",
+  "@toolbarMenuTooltip": {
+    "description": "tooltip on hamburger IconButton that opens the drawer"
+  },
+  "toolbarModeAddPoint": "Add Point",
+  "@toolbarModeAddPoint": {
+    "description": "edit-mode toggle label (adds a track point); also used as tooltip via _ToolbarToggle line 1089"
+  },
+  "toolbarModeDelete": "Delete",
+  "@toolbarModeDelete": {
+    "description": "edit-mode toggle label (delete-point mode, red accent); also used as tooltip via _ToolbarToggle line 1089. Translated as"
+  },
+  "toolbarModeView": "View",
+  "@toolbarModeView": {
+    "description": "edit-mode toggle label in toolbar; also reused as its tooltip via _ToolbarToggle (line 1089); icon-only below 760px so t"
+  },
+  "toolbarSwitchToDarkMode": "Switch to dark mode",
+  "@toolbarSwitchToDarkMode": {
+    "description": "tooltip on theme toggle IconButton when light mode is active (same ternary expression)"
+  },
+  "toolbarSwitchToLightMode": "Switch to light mode",
+  "@toolbarSwitchToLightMode": {
+    "description": "tooltip on theme toggle IconButton when dark mode is active"
+  },
+  "toolbarTooltipHide": "Hide {item}",
+  "@toolbarTooltipHide": {
+    "description": "tooltip on _ToolbarCheck when item is visible; counterpart of toolbarTooltipShow",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "body trasy"
+      }
+    }
+  },
+  "toolbarTooltipShow": "Show {item}",
+  "@toolbarTooltipShow": {
+    "description": "tooltip on _ToolbarCheck when item is hidden; currently built by string concatenation '${isChecked ? \"Hide\" : \"Show\"} $l",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "body trasy"
+      }
+    }
+  },
+  "trackChangeColorTooltip": "Change color",
+  "@trackChangeColorTooltip": {
+    "description": "tooltip on track color swatch button"
+  },
+  "trackDistanceTooltip": "Distance",
+  "@trackDistanceTooltip": {
+    "description": "tooltip on distance stat in track tile"
+  },
+  "trackEditNameTooltip": "Edit name",
+  "@trackEditNameTooltip": {
+    "description": "tooltip on pencil IconButton next to route name"
+  },
+  "trackEmptyHint": "Use Import GPX or Merge GPX from the menu to add tracks.",
+  "@trackEmptyHint": {
+    "description": "Tracks tab empty-state subtitle; references menu item names defined in another file"
+  },
+  "trackEmptyTitle": "No tracks loaded",
+  "@trackEmptyTitle": {
+    "description": "Tracks tab empty-state title"
+  },
+  "trackHideDetails": "Hide details",
+  "@trackHideDetails": {
+    "description": "Label on the same mobile bottom panel header when the panel is expanded; tapping it collapses the panel back to the 48 p"
+  },
+  "trackHideTooltip": "Hide track",
+  "@trackHideTooltip": {
+    "description": "tooltip on visibility eye button when track is visible (ternary)"
+  },
+  "trackNoPointsHint": "Use the add point tool to place points on the map",
+  "@trackNoPointsHint": {
+    "description": "Points tab empty-state subtitle; references the add-point tool named elsewhere"
+  },
+  "trackNoPointsTitle": "No track points yet",
+  "@trackNoPointsTitle": {
+    "description": "Points tab empty-state title"
+  },
+  "trackPointElevation": "Ele: {elevation}m",
+  "@trackPointElevation": {
+    "description": "track point tile detail line: elevation",
+    "placeholders": {
+      "elevation": {
+        "type": "int",
+        "example": "1542"
+      }
+    }
+  },
+  "trackPointRemoveTooltip": "Remove point",
+  "@trackPointRemoveTooltip": {
+    "description": "tooltip on close button in track point tile"
+  },
+  "trackPointsCount": "{count, plural, one{{count} pt} other{{count} pts}}",
+  "@trackPointsCount": {
+    "description": "stat chip label: track point count ('1500 pts') in route stats header and per-track tile",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1500"
+      }
+    }
+  },
+  "trackPointsTooltip": "Track points",
+  "@trackPointsTooltip": {
+    "description": "tooltip on track-point-count stat chip"
+  },
+  "trackRemoveTooltip": "Remove track",
+  "@trackRemoveTooltip": {
+    "description": "tooltip on close button in track tile"
+  },
+  "trackRenameTooltip": "Rename track",
+  "@trackRenameTooltip": {
+    "description": "tooltip on edit button in track tile"
+  },
+  "trackRouteDetails": "Route details",
+  "@trackRouteDetails": {
+    "description": "Label on the collapsed mobile bottom panel header (next to a route icon); tapping it expands the panel showing route sta"
+  },
+  "trackSegmentsCount": "{count, plural, one{{count} segment} other{{count} segments}}",
+  "@trackSegmentsCount": {
+    "description": "track tile footer when track has multiple segments",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "trackShowTooltip": "Show track",
+  "@trackShowTooltip": {
+    "description": "tooltip on visibility eye button when track is hidden (ternary)"
+  },
+  "trackTotalDistanceTooltip": "Total distance",
+  "@trackTotalDistanceTooltip": {
+    "description": "tooltip on distance stat chip in route stats header"
+  },
+  "trackUntitledRoute": "Untitled Route",
+  "@trackUntitledRoute": {
+    "description": "fallback route name in stats header when GPX <name> and filename are both blank"
+  },
+  "welcomeDontShowAgain": "Don't show this again",
+  "@welcomeDontShowAgain": {
+    "description": "Checkbox label at the bottom of the welcome dialog"
+  },
+  "welcomeFeatureEditTracks": "Edit tracks and waypoints directly on the map.",
+  "@welcomeFeatureEditTracks": {
+    "description": "Welcome dialog feature bullet (icon + text row)"
+  },
+  "welcomeFeatureElevationProfile": "Interactive elevation profile with climb detection and cycling-style category badges.",
+  "@welcomeFeatureElevationProfile": {
+    "description": "Welcome dialog feature bullet; Dart adjacent-string concatenation across 2 lines"
+  },
+  "welcomeFeatureGarminExport": "Garmin course-point compatible GPX export.",
+  "@welcomeFeatureGarminExport": {
+    "description": "Welcome dialog feature bullet; Garmin is a product name, 'course points' is a Garmin feature term kept in English"
+  },
+  "welcomeFeatureTraceDeTrailImport": "One-click Trace de Trail waypoint import (Tools → Import waypoints from Trace de Trail).",
+  "@welcomeFeatureTraceDeTrailImport": {
+    "description": "Welcome dialog feature bullet referencing a menu path; product name Trace de Trail must stay verbatim; the menu path tex"
+  },
+  "welcomeGetStarted": "Get started",
+  "@welcomeGetStarted": {
+    "description": "Primary FilledButton that closes the welcome dialog"
+  },
+  "welcomeImportHint": "Import a GPX file or create a new route to get started",
+  "@welcomeImportHint": {
+    "description": "sidebar empty-state subtitle under welcomeNoRouteLoaded"
+  },
+  "welcomeIntro": "A lightweight GPX route editor for trail runners and hikers. Plan, tweak and annotate tracks straight in your browser — no install required.",
+  "@welcomeIntro": {
+    "description": "Welcome dialog intro paragraph (body text under the title); Dart adjacent-string concatenation across 3 lines"
+  },
+  "welcomeNoRouteLoaded": "No route loaded",
+  "@welcomeNoRouteLoaded": {
+    "description": "sidebar empty-state title when no GPX data is loaded"
+  },
+  "welcomeSupportText": "GPXR is free and open source. If it helped you, a coffee keeps it maintained.",
+  "@welcomeSupportText": {
+    "description": "Support/donation banner text inside the welcome dialog (next to the Ko-fi button); Dart adjacent-string concatenation ac"
+  },
+  "welcomeTitle": "Welcome to GPXR",
+  "@welcomeTitle": {
+    "description": "Welcome dialog title text (header row next to the app icon)"
+  },
+  "wptAddByKmButton": "Add by km",
+  "@wptAddByKmButton": {
+    "description": "FilledButton label in Waypoints tab empty state, opens add-waypoint-by-distance dialog"
+  },
+  "wptAddByKmNoTrack": "Load a track first so we know where the km-marks are",
+  "@wptAddByKmNoTrack": {
+    "description": "Warning SnackBar (amber background) shown when the dialog is invoked with no track loaded / empty elevation profile"
+  },
+  "wptAddByKmTitle": "Add waypoint by km",
+  "@wptAddByKmTitle": {
+    "description": "AlertDialog title; same wording as the drawer menu entry that opens this dialog — should share one key"
+  },
+  "wptAddByKmTrackLength": "Track length: {km} km",
+  "@wptAddByKmTrackLength": {
+    "description": "Secondary info line at the top of the dialog body showing total track length",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "42.20"
+      }
+    }
+  },
+  "wptAddedSummitWaypoints": "{count, plural, one{Added {count} summit waypoint} other{Added {count} summit waypoints}}",
+  "@wptAddedSummitWaypoints": {
+    "description": "green SnackBar after auto-create from climbs; currently hand-rolled English plural \"waypoint${added == 1 ? '' : 's'}\"",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "wptAtDistance": "@ {distance}",
+  "@wptAtDistance": {
+    "description": "waypoint tile detail fragment: cumulative distance along track ('@ 12.5 km')",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "example": "12.5 km"
+      }
+    }
+  },
+  "wptCount": "{count, plural, one{{count} wpt} other{{count} wpts}}",
+  "@wptCount": {
+    "description": "stat chip label: waypoint count ('12 wpts') in route stats header",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "wptCutoffHelper": "Race cutoff time at this waypoint",
+  "@wptCutoffHelper": {
+    "description": "TextField helperText in edit waypoint dialog"
+  },
+  "wptCutoffHint": "12:30 or 4:15:00",
+  "@wptCutoffHint": {
+    "description": "TextField hintText for cutoff time format examples ('or' is translatable)"
+  },
+  "wptCutoffLabel": "Cutoff (optional)",
+  "@wptCutoffLabel": {
+    "description": "TextField labelText in edit waypoint dialog"
+  },
+  "wptDefaultName": "{typeLabel} {number}",
+  "@wptDefaultName": {
+    "description": "Default generated waypoint name when the user leaves Name empty, e.g. 'Aid station 3'; typeLabel must be the localized W",
+    "placeholders": {
+      "typeLabel": {
+        "type": "String",
+        "example": "Občerstvovací stanice"
+      },
+      "number": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "wptDefaultNameAidStation": "Aid station",
+  "@wptDefaultNameAidStation": {
+    "description": "default display name for unnamed aid-station waypoint in splits table"
+  },
+  "wptDefaultNameGeneric": "Waypoint",
+  "@wptDefaultNameGeneric": {
+    "description": "default display name for unnamed generic waypoint in splits table"
+  },
+  "wptDistanceHelper": "Track length: {length} km — change to slide along route",
+  "@wptDistanceHelper": {
+    "description": "TextField helperText in edit waypoint dialog; length pre-formatted with toStringAsFixed(2)",
+    "placeholders": {
+      "length": {
+        "type": "String",
+        "example": "42.20"
+      }
+    }
+  },
+  "wptDistanceHint": "e.g. 12.5",
+  "@wptDistanceHint": {
+    "description": "TextField hintText; Czech uses decimal comma (input parser accepts comma, line 1301)"
+  },
+  "wptDistanceLabel": "Distance (km)",
+  "@wptDistanceLabel": {
+    "description": "TextField labelText in edit waypoint dialog"
+  },
+  "wptEmptyHint": "Add stops like aid stations, summits, or water sources",
+  "@wptEmptyHint": {
+    "description": "Waypoints tab empty-state subtitle"
+  },
+  "wptEmptyTitle": "No waypoints yet",
+  "@wptEmptyTitle": {
+    "description": "Waypoints tab empty-state title"
+  },
+  "wptNameHint": "e.g. Aid Station 1",
+  "@wptNameHint": {
+    "description": "TextField hintText for the waypoint name in the Add Waypoint dialog"
+  },
+  "wptNameOptionalLabel": "Name (optional)",
+  "@wptNameOptionalLabel": {
+    "description": "TextField labelText for the optional waypoint name"
+  },
+  "wptNoNewClimbsFound": "No new climbs found to mark",
+  "@wptNoNewClimbsFound": {
+    "description": "amber SnackBar after 'Auto-create from climbs' when nothing was added"
+  },
+  "wptOffTrackMeters": "{meters}m off",
+  "@wptOffTrackMeters": {
+    "description": "waypoint tile warning fragment when waypoint is off-track",
+    "placeholders": {
+      "meters": {
+        "type": "int",
+        "example": "85"
+      }
+    }
+  },
+  "wptRemoveTooltip": "Remove waypoint",
+  "@wptRemoveTooltip": {
+    "description": "tooltip on close button in waypoint tile"
+  },
+  "wptSnapTooltip": "Snap to track",
+  "@wptSnapTooltip": {
+    "description": "tooltip on snap-to-track button for off-track waypoints"
+  },
+  "wptTypeAidStation": "Aid Station",
+  "@wptTypeAidStation": {
+    "description": "WaypointType enum display label — waypoint type picker/dropdown, waypoint list, default generated names"
+  },
+  "wptTypeCamp": "Camp",
+  "@wptTypeCamp": {
+    "description": "default display name for unnamed camp waypoint in splits table"
+  },
+  "wptTypeDanger": "Danger",
+  "@wptTypeDanger": {
+    "description": "default display name for unnamed danger waypoint in splits table"
+  },
+  "wptTypeFinish": "Finish",
+  "@wptTypeFinish": {
+    "description": "default display name for unnamed finish waypoint in splits table"
+  },
+  "wptTypeFood": "Food",
+  "@wptTypeFood": {
+    "description": "default display name for unnamed food waypoint in splits table"
+  },
+  "wptTypeGeneric": "Generic",
+  "@wptTypeGeneric": {
+    "description": "WaypointType enum display label (WaypointType.label) — waypoint type picker/dropdown, waypoint list, and base for defaul"
+  },
+  "wptTypeInfo": "Info",
+  "@wptTypeInfo": {
+    "description": "default display name for unnamed info waypoint in splits table"
+  },
+  "wptTypeLabel": "Type",
+  "@wptTypeLabel": {
+    "description": "section label above waypoint type chips in edit waypoint dialog"
+  },
+  "wptTypeMedical": "Medical",
+  "@wptTypeMedical": {
+    "description": "default display name for unnamed medical waypoint in splits table"
+  },
+  "wptTypeParking": "Parking",
+  "@wptTypeParking": {
+    "description": "default display name for unnamed parking waypoint in splits table"
+  },
+  "wptTypeStart": "Start",
+  "@wptTypeStart": {
+    "description": "default display name for unnamed start waypoint in splits table"
+  },
+  "wptTypeSummit": "Summit",
+  "@wptTypeSummit": {
+    "description": "default display name for unnamed summit waypoint in splits table"
+  },
+  "wptTypeWater": "Water",
+  "@wptTypeWater": {
+    "description": "default display name for unnamed water waypoint in splits table"
+  },
+  "wptUnnamed": "Unnamed",
+  "@wptUnnamed": {
+    "description": "fallback waypoint name in waypoint tile when name is null"
+  }
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:web/web.dart' as web;
 
+import '../l10n/l10n.dart';
 import '../utils/theme.dart';
 
 /// Key used to remember that the user has dismissed the welcome dialog.
@@ -49,6 +50,7 @@ class _WelcomeDialogState extends State<_WelcomeDialog> {
   @override
   Widget build(BuildContext context) {
     AppTheme.subscribe(context);
+    final l10n = context.l10n;
     final screenWidth = MediaQuery.of(context).size.width;
     final dialogWidth = screenWidth < 520 ? screenWidth - 48 : 460.0;
     return AlertDialog(
@@ -80,39 +82,36 @@ class _WelcomeDialogState extends State<_WelcomeDialog> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Text(
-                  'Welcome to GPXR',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                Text(
+                  l10n.welcomeTitle,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 14),
-            const Text(
-              'A lightweight GPX route editor for trail runners and hikers. '
-              'Plan, tweak and annotate tracks straight in your browser — '
-              'no install required.',
-              style: TextStyle(fontSize: 13, height: 1.45),
+            Text(
+              l10n.welcomeIntro,
+              style: const TextStyle(fontSize: 13, height: 1.45),
             ),
             const SizedBox(height: 14),
-            const _FeatureBullet(
+            _FeatureBullet(
               icon: Icons.edit_location_alt_rounded,
-              text: 'Edit tracks and waypoints directly on the map.',
+              text: l10n.welcomeFeatureEditTracks,
             ),
-            const _FeatureBullet(
+            _FeatureBullet(
               icon: Icons.landscape_rounded,
-              text:
-                  'Interactive elevation profile with climb detection and '
-                  'cycling-style category badges.',
+              text: l10n.welcomeFeatureElevationProfile,
             ),
-            const _FeatureBullet(
+            _FeatureBullet(
               icon: Icons.public_rounded,
-              text:
-                  'One-click Trace de Trail waypoint import (Tools → Import '
-                  'waypoints from Trace de Trail).',
+              text: l10n.welcomeFeatureTraceDeTrailImport,
             ),
-            const _FeatureBullet(
+            _FeatureBullet(
               icon: Icons.watch_rounded,
-              text: 'Garmin course-point compatible GPX export.',
+              text: l10n.welcomeFeatureGarminExport,
             ),
             const SizedBox(height: 12),
             Container(
@@ -132,11 +131,10 @@ class _WelcomeDialogState extends State<_WelcomeDialog> {
                     size: 18,
                   ),
                   const SizedBox(width: 10),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'GPXR is free and open source. If it helped you, '
-                      'a coffee keeps it maintained.',
-                      style: TextStyle(fontSize: 12, height: 1.35),
+                      l10n.welcomeSupportText,
+                      style: const TextStyle(fontSize: 12, height: 1.35),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -169,14 +167,14 @@ class _WelcomeDialogState extends State<_WelcomeDialog> {
                   onChanged: (v) => setState(() => _dontShowAgain = v ?? false),
                 ),
                 const SizedBox(width: 4),
-                const Text(
-                  "Don't show this again",
-                  style: TextStyle(fontSize: 12),
+                Text(
+                  l10n.welcomeDontShowAgain,
+                  style: const TextStyle(fontSize: 12),
                 ),
                 const Spacer(),
                 FilledButton(
                   onPressed: _close,
-                  child: const Text('Get started'),
+                  child: Text(l10n.welcomeGetStarted),
                 ),
               ],
             ),
