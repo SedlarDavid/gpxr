@@ -5,6 +5,24 @@ All file paths are in `web/` (source) — deploy via the existing Azure SWA pipe
 
 ---
 
+## ✅ Shipped 2026-07-18 (PR #2, deployed to prod)
+
+Verified live on `https://gpxr.sedlardavid.cz`:
+
+- og-image.png → **200** (was 404) · llms.txt → **200** (was 404)
+- `/cs/` Czech route live with Czech title/meta/prose · hreflang ×3 on both routes · sitemap lists `/` + `/cs/`
+- JSON-LD enriched (author, screenshot, softwareVersion, SoftwareApplication) · meta-desc 147 chars · crawlable GitHub link
+- Cache-Control fixed: `main.dart.js`/`*.wasm` now `max-age=86400, must-revalidate` (was 30s); `canvaskit/*` `immutable`; service worker `max-age=0`
+
+### ⚠️ Open follow-ups
+
+1. **wasm brotli did NOT work via config** — Azure SWA does not brotli-compress `application/wasm`; `canvaskit.wasm` still serves raw ~7.2 MB. To reclaim ~4.5 MB: pre-compress to `canvaskit.wasm.br` and serve with `content-encoding: br`, or accept it (now `immutable`-cached for repeat visits). *(Medium)*
+2. **Google Search Console** — add the property, verify (DNS/HTML), submit `sitemap.xml`. Unlocks indexation status + field CWV. *(User action)*
+3. **`/cs` URL↔locale sync** — the in-app switcher changes locale but not the URL. Deferrable UX polish. *(Low)*
+4. **Real editor screenshot for og-image** — current card is a branded synthetic; a live editor screenshot would be richer. *(Low)*
+
+---
+
 ## 🔴 Critical — fix immediately
 
 ### 1. Ship the missing `og:image` (broken on every share)
