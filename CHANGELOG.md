@@ -4,6 +4,34 @@ All notable changes to GPXR are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — SEO remediation (build 1.8.0+13)
+
+### Added
+- **Social share image**: `web/og-image.png` (1200×630) — the OG /
+  Twitter card image referenced by the meta tags was missing (404), so
+  every shared link rendered a blank card. Now a branded card.
+- **`llms.txt`**: a root-level summary for AI crawlers (ChatGPT,
+  Perplexity, Claude) describing what GPXR is and does.
+- **Czech SEO surface at `/cs/`**: a prerendered Czech twin of the home
+  page with Czech `<title>`, meta, JSON-LD and crawlable prose. English
+  and Czech now cross-reference via `hreflang` (`en` / `cs` /
+  `x-default`), and the sitemap lists both URLs. The Czech page boots the
+  same app in Czech via the persisted-locale key.
+- **`web/staticwebapp.config.json`**: sets `Cache-Control` on Azure
+  Static Web Apps (revalidating cache for the stable-named Flutter JS /
+  wasm, long-immutable for the pinned CanvasKit, short cache for the
+  service worker and HTML) and maps the `.wasm` MIME type.
+
+### Changed
+- **JSON-LD enriched**: added `author` (with GitHub `sameAs`),
+  `screenshot`, `softwareVersion`, and a `SoftwareApplication` type.
+- **Meta description trimmed** to ≤160 chars (kept the load-bearing
+  keywords) so it no longer truncates in search results.
+- Added a crawlable link to the GitHub repo in the SEO prose.
+- README: documented the Azure config file and corrected the
+  Flutter-web caching guidance (stable filenames → revalidate, not
+  `immutable`).
+
 ## [1.8.0] — 2026-06-12
 
 ### Added
