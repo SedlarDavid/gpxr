@@ -176,23 +176,33 @@ any static host of your choice (Netlify, Vercel, GitHub Pages,
 Cloudflare Pages, Azure Static Web Apps, Firebase Hosting, …). Pass
 `MAPY_API_KEY` through as a CI secret.
 
-The repo ships one provider-specific file, `web/staticwebapp.config.json`,
-which the live deployment on **Azure Static Web Apps** uses to set
-`Cache-Control` on assets and map the `.wasm` MIME type. It is harmless
-on other hosts (they ignore it); if you deploy elsewhere, translate the
-same header intent into your host's config (e.g. `firebase.json`,
+The Azure deployment uses `scripts/deploy.sh`, which builds, strips the
+unused local CanvasKit fallback (see below), and uploads via the SWA CLI.
+The repo also ships `web/staticwebapp.config.json`, which sets
+`Cache-Control` per asset on **Azure Static Web Apps**. It is harmless on
+other hosts (they ignore it); if you deploy elsewhere, translate the same
+header intent into your host's config (e.g. `firebase.json`,
 `netlify.toml`, `_headers`) or delete it.
 
-For caching, note Flutter web uses **stable filenames** (`main.dart.js`,
-`canvaskit.wasm` — not content-hashed), so `immutable` would serve stale
-code after a deploy. Cache app JS/wasm with revalidation instead, and
-keep `flutter_service_worker.js` and `index.html` on a short cache so
-new deploys propagate:
+Two things worth knowing:
+
+- **CanvasKit loads from Google's gstatic CDN**, not your origin (the
+  build sets `engineRevision` and does not set `useLocalCanvasKit`), and
+  gstatic already serves it brotli-compressed (~2.3 MB). The ~37 MB
+  `build/web/canvaskit/` directory is an unused offline fallback, so
+  `scripts/deploy.sh` strips it before uploading. To self-host CanvasKit
+  instead (better privacy, true offline), set `useLocalCanvasKit: true`,
+  drop the strip step, and pre-compress `canvaskit.wasm` → `.wasm.br`
+  (Azure SWA won't brotli `application/wasm` on the fly).
+- Flutter web uses **stable filenames** (`main.dart.js` — not
+  content-hashed), so `immutable` would serve stale code after a deploy.
+  Cache app JS/assets with revalidation, and keep the service worker and
+  HTML on a short cache so new deploys propagate:
 
 ```
-Cache-Control: public, max-age=86400, must-revalidate   # main.dart.js, *.wasm, assets
-Cache-Control: public, max-age=31536000, immutable       # canvaskit/* (pinned version)
+Cache-Control: public, max-age=86400, must-revalidate   # main.dart.js, assets
 Cache-Control: public, max-age=0, must-revalidate        # flutter_service_worker.js
+Cache-Control: public, must-revalidate, max-age=30       # index.html
 ```
 
 CanvasKit does not need `Cross-Origin-Opener-Policy` /

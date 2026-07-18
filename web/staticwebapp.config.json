@@ -1,10 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/staticwebapp.config.json",
   "trailingSlash": "auto",
-  "mimeTypes": {
-    ".wasm": "application/wasm",
-    ".json": "application/json"
-  },
   "routes": [
     {
       "route": "/index.html",
@@ -25,12 +21,6 @@
       }
     },
     {
-      "route": "/canvaskit/*",
-      "headers": {
-        "cache-control": "public, max-age=31536000, immutable"
-      }
-    },
-    {
       "route": "/icons/*",
       "headers": {
         "cache-control": "public, max-age=2592000, must-revalidate"
@@ -44,12 +34,6 @@
     },
     {
       "route": "/*.js",
-      "headers": {
-        "cache-control": "public, max-age=86400, must-revalidate"
-      }
-    },
-    {
-      "route": "/*.wasm",
       "headers": {
         "cache-control": "public, max-age=86400, must-revalidate"
       }
