@@ -173,18 +173,31 @@ flutter build web --release --dart-define-from-file=env.json
 
 The production bundle lands in `build/web/`. Deploy the contents to
 any static host of your choice (Netlify, Vercel, GitHub Pages,
-Cloudflare Pages, Azure Static Web Apps, Firebase Hosting, …). This
-repo intentionally ships no provider-specific deployment config — wire
-up your own pipeline and pass `MAPY_API_KEY` through as a CI secret.
+Cloudflare Pages, Azure Static Web Apps, Firebase Hosting, …). Pass
+`MAPY_API_KEY` through as a CI secret.
 
-For Flutter web's CanvasKit renderer you generally want to serve the
-build with these response headers, regardless of host:
+The repo ships one provider-specific file, `web/staticwebapp.config.json`,
+which the live deployment on **Azure Static Web Apps** uses to set
+`Cache-Control` on assets and map the `.wasm` MIME type. It is harmless
+on other hosts (they ignore it); if you deploy elsewhere, translate the
+same header intent into your host's config (e.g. `firebase.json`,
+`netlify.toml`, `_headers`) or delete it.
+
+For caching, note Flutter web uses **stable filenames** (`main.dart.js`,
+`canvaskit.wasm` — not content-hashed), so `immutable` would serve stale
+code after a deploy. Cache app JS/wasm with revalidation instead, and
+keep `flutter_service_worker.js` and `index.html` on a short cache so
+new deploys propagate:
 
 ```
-Cross-Origin-Opener-Policy: same-origin
-Cross-Origin-Embedder-Policy: credentialless
-Cache-Control: public, max-age=31536000, immutable   # for *.js, *.wasm, assets
+Cache-Control: public, max-age=86400, must-revalidate   # main.dart.js, *.wasm, assets
+Cache-Control: public, max-age=31536000, immutable       # canvaskit/* (pinned version)
+Cache-Control: public, max-age=0, must-revalidate        # flutter_service_worker.js
 ```
+
+CanvasKit does not need `Cross-Origin-Opener-Policy` /
+`Cross-Origin-Embedder-Policy` for this build (single-threaded; no
+`SharedArrayBuffer`), so those headers are intentionally omitted.
 
 In CI, either pass the key inline:
 

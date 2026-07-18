@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <!--
+    Czech SEO twin of /index.html. This page carries Czech-language
+    crawlable metadata and .seo-only prose, then boots the SAME Flutter
+    app that lives at the site root. Keep <head> tags, hreflang and the
+    JSON-LD in sync with ../index.html and ../sitemap.xml.
+
+    base href is "/" (absolute) on purpose: all Flutter assets
+    (flutter_bootstrap.js, main.dart.js, canvaskit, assets/, icons/) are
+    served from the root, NOT duplicated under /cs/. Do not change to a
+    relative or /cs/ base or asset resolution will break.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>GPXR — editor GPX tras pro trailový běh a turistiku</title>
+  <meta name="description" content="Bezplatný open-source editor GPX tras v prohlížeči. Upravujte trasy, přidávejte občerstvovací stanice, analyzujte stoupání, importujte Trace de Trail, exportujte GPX pro Garmin.">
+  <meta name="keywords" content="editor GPX, GPX online, úprava GPX, editor GPX tras, GPX pro trailový běh, plánování ultra trailu, výškový profil, kategorie stoupání, import Trace de Trail, Garmin course points, plánovač tras, GPX pro turistiku, GPX zdarma">
+  <meta name="author" content="David Sedlar">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#6366F1">
+  <meta name="color-scheme" content="light">
+
+  <link rel="canonical" href="https://gpxr.sedlardavid.cz/cs/">
+
+  <!-- hreflang: English is the canonical/default surface; /cs/ is the
+       Czech twin. Keep in sync with ../index.html and ../sitemap.xml. -->
+  <link rel="alternate" hreflang="en" href="https://gpxr.sedlardavid.cz/">
+  <link rel="alternate" hreflang="cs" href="https://gpxr.sedlardavid.cz/cs/">
+  <link rel="alternate" hreflang="x-default" href="https://gpxr.sedlardavid.cz/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GPXR">
+  <meta property="og:title" content="GPXR — editor GPX tras pro trailový běh a turistiku">
+  <meta property="og:description" content="Upravujte GPX trasy v prohlížeči. Přidávejte občerstvovací stanice, analyzujte stoupání s kategoriemi jako v cyklistice, importujte Trace de Trail, exportujte GPX kompatibilní s Garmin course points.">
+  <meta property="og:url" content="https://gpxr.sedlardavid.cz/cs/">
+  <meta property="og:image" content="https://gpxr.sedlardavid.cz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rozhraní editoru GPX tras GPXR s výškovým profilem a značkami na trase">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GPXR — editor GPX tras">
+  <meta name="twitter:description" content="Upravujte GPX trasy v prohlížeči. Analýza stoupání, import Trace de Trail, export pro Garmin course points. Bez instalace.">
+  <meta name="twitter:image" content="https://gpxr.sedlardavid.cz/og-image.png">
+  <meta name="twitter:image:alt" content="Rozhraní editoru GPX tras GPXR s výškovým profilem a značkami na trase">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GPXR">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Warm up TCP to tile providers we hit as soon as the map loads. -->
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+  <link rel="preconnect" href="https://a.tile.opentopomap.org" crossorigin>
+  <link rel="preconnect" href="https://api.mapy.com" crossorigin>
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
+  <link rel="dns-prefetch" href="https://a.tile.opentopomap.org">
+  <link rel="dns-prefetch" href="https://api.mapy.com">
+
+  <!-- Structured data: Czech-language variant. Keep fields in sync with
+       ../index.html. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "SoftwareApplication"],
+    "name": "GPXR",
+    "alternateName": "GPXR — editor GPX tras",
+    "url": "https://gpxr.sedlardavid.cz/cs/",
+    "description": "Bezplatný open-source editor GPX tras v prohlížeči. Upravujte trasy, přidávejte občerstvovací stanice, analyzujte výšku a kategorie stoupání, importujte závody z Trace de Trail, exportujte GPX kompatibilní s Garmin course points.",
+    "applicationCategory": "SportsApplication",
+    "applicationSubCategory": "Plánovač tras",
+    "operatingSystem": "Any (browser)",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "softwareVersion": "1.8.0",
+    "author": {
+      "@type": "Person",
+      "name": "David Sedlar",
+      "url": "https://github.com/SedlarDavid",
+      "sameAs": ["https://github.com/SedlarDavid"]
+    },
+    "screenshot": "https://gpxr.sedlardavid.cz/og-image.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Import a export GPX souborů",
+      "Přidávání, přesouvání a mazání bodů trasy",
+      "Skládané značky pro občerstvovací a zdravotnické body",
+      "Výškový profil s křížovým zaměřovačem",
+      "Automatická detekce stoupání s kategoriemi jako v cyklistice",
+      "Import waypointů z Trace de Trail",
+      "Export GPX kompatibilní s Garmin course points"
+    ],
+    "inLanguage": "cs",
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #0f172a; }
+    #splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      background: #0f172a; color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      z-index: 9999; transition: opacity .35s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash .title { font-size: 28px; font-weight: 600; letter-spacing: .5px; }
+    #splash .subtitle { font-size: 14px; color: #94a3b8; }
+    #splash .spinner {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid rgba(148,163,184,.25);
+      border-top-color: #22c55e;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Keep crawlable copy out of the visual flow when JS is enabled so
+       it never flashes to real users, while remaining in the DOM for
+       search-engine crawlers that don't execute JS. */
+    .seo-only { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  </style>
+
+  <!-- Boot the app in Czech for humans landing on /cs/. Key confirmed in
+       lib/utils/app_locale.dart (gpxr.locale.v1). Purely UX — no crawler
+       relies on it, and the in-app switcher can still change it. -->
+  <script>try { localStorage.setItem('gpxr.locale.v1', 'cs'); } catch (e) {}</script>
+</head>
+<body>
+  <div id="splash">
+    <div class="spinner"></div>
+    <div class="title">GPXR</div>
+    <div class="subtitle">Načítání editoru tras…</div>
+  </div>
+
+  <!--
+    Crawlable copy: Flutter web renders into a canvas / wasm surface, so
+    most crawlers will not see any of the editor UI. Everything below is
+    plain semantic HTML for bots and screen-reader first-hit scanners.
+    Users with JS enabled never see it (pushed off-screen via .seo-only).
+  -->
+  <main class="seo-only" aria-hidden="true">
+    <h1>GPXR — bezplatný online editor GPX tras pro trailový běh a turistiku</h1>
+    <p>
+      GPXR je bezplatný open-source editor GPX tras, který běží celý ve
+      vašem prohlížeči. Otevřete GPX soubor ze Stravy, Garmin Connect,
+      Komootu nebo Trace de Trail, upravte trasu, označte občerstvovací
+      stanice a kontrolní body, prohlédněte si výškový profil a
+      vyexportujte čistý GPX kompatibilní s Garminem — bez účtu, bez
+      instalace, bez nahrávání na cizí server.
+    </p>
+
+    <h2>Vytvořeno pro trailové běžce a ultra turisty</h2>
+    <ul>
+      <li>Přidávejte, přesouvejte, mažte a přeuspořádávejte body trasy přímo na mapě.</li>
+      <li>Bohaté typy waypointů: občerstvovací stanice, zdravotnický bod, voda, jídlo, vrchol, tábor, informace, nebezpečí, start a cíl.</li>
+      <li>Přichytávání k trase, aby waypointy přesně seděly na kurzu — Garmin Connect je na hodinkách povýší na course points.</li>
+      <li>Skládané značky waypointů, když občerstvovací a zdravotnické body sdílejí stejné místo.</li>
+    </ul>
+
+    <h2>Interaktivní výškový profil s analýzou stoupání</h2>
+    <ul>
+      <li>Křížový zaměřovač synchronizovaný mezi mapou a výškovým grafem.</li>
+      <li>Celkové nastoupání a naklesání počítané s hysterezní filtrací, takže výkyvy GPS nenafouknou vaše převýšení.</li>
+      <li>Automatická detekce stoupání s délkou, převýšením, průměrným sklonem, maximálním sklonem přes 100&nbsp;m klouzavé okno a kategorií jako v cyklistice od Kat.&nbsp;4 až po HC.</li>
+    </ul>
+
+    <h2>Import závodů z Trace de Trail</h2>
+    <p>
+      Jedním kliknutím načtete každý waypoint, který Trace de Trail ze
+      svého stažitelného GPX odstraňuje: občerstvovací stanice,
+      zdravotnické body, časové kontroly, vrcholy a názvy míst. Sekundární
+      značky jako „občerstvení plus zdravotník" se importují jako dva
+      samostatné waypointy.
+    </p>
+
+    <h2>Export kompatibilní s Garmin course points</h2>
+    <p>
+      Symboly <code>&lt;sym&gt;</code> a <code>&lt;type&gt;</code> u
+      waypointů se zachovávají, takže Garmin Connect je namapuje na správné
+      ikony course points (jídlo, voda, vrchol, nebezpečí, …) na obrazovce
+      navigace kurzu vašich hodinek.
+    </p>
+
+    <h2>Více mapových vrstev</h2>
+    <p>
+      OpenStreetMap, OpenTopoMap, satelitní snímky a outdoorové dlaždice
+      Mapy.com, se zvýrazněním trasy při najetí, které zůstává plynulé i na
+      trasách přes 50&nbsp;km.
+    </p>
+
+    <h2>Zdarma a open source</h2>
+    <p>
+      GPXR je vydán pod licencí MIT — <a href="https://github.com/SedlarDavid/gpxr">zdrojový kód je na GitHubu</a>.
+      Trasy nikdy neopustí váš prohlížeč — načítání, úpravy i export
+      probíhají lokálně.
+    </p>
+  </main>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      s.classList.add('hide');
+      setTimeout(function () { s.remove(); }, 400);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

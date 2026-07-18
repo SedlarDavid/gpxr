@@ -1,0 +1,42 @@
+# GPXR
+
+> Free, open-source GPX route editor that runs entirely in your browser.
+> Built for trail runners and ultra-distance hikers. No account, no
+> install, no upload to a third-party server — tracks never leave your
+> browser.
+
+GPXR opens a GPX file from Strava, Garmin Connect, Komoot or Trace de
+Trail, lets you edit the track and annotate aid stations and checkpoints,
+inspects the elevation profile with automatic climb analysis, and exports
+a clean Garmin-course-point-compatible GPX.
+
+## Key features
+
+- Add, move, delete and reorder track points directly on the map.
+- Rich waypoint types: aid station, medical, water, food, summit, camp,
+  info, danger, start and finish. Snap-to-track so Garmin Connect
+  promotes them to course points on your watch.
+- Interactive elevation profile with a hover crosshair synced between the
+  map and the chart. Total ascent/descent computed with hysteresis
+  filtering so GPS jitter doesn't inflate your gain.
+- Automatic climb detection with length, gain, average grade, max grade
+  over a 100 m sliding window, and a cycling-style category badge from
+  Cat 4 up to HC.
+- One-click Trace de Trail race import: pulls every waypoint the site
+  strips from its downloadable GPX (aid stations, medical, time
+  checkpoints, summits, place names).
+- Garmin course-point compatible export: waypoint <sym> and <type>
+  symbols are preserved so Garmin Connect maps them to the right
+  course-point icons.
+- Multiple map layers: OpenStreetMap, OpenTopoMap, satellite, Mapy.com.
+
+## Details
+
+- Cost: free.
+- Licence: MIT (open source).
+- Privacy: all parsing, editing and exporting happen locally in the
+  browser; nothing is uploaded.
+- Languages: English (default) and Czech.
+- Live app: https://gpxr.sedlardavid.cz/
+- Source: https://github.com/SedlarDavid/gpxr
+- Author: David Sedlar

@@ -53,3 +53,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local tooling (CodeGraph index, Cursor rules)
+.codegraph/
+.cursor/

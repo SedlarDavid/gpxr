@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   <title>GPXR — Free online GPX route editor for trail running & hiking</title>
-  <meta name="description" content="Free, open-source GPX editor in your browser. Edit tracks, add aid-station waypoints, analyse elevation and climb categories, import Trace de Trail races, export Garmin course-point compatible GPX. No install, no signup.">
+  <meta name="description" content="Free open-source browser GPX editor. Edit tracks, add aid-station waypoints, analyse climbs, import Trace de Trail, export Garmin course-point GPX.">
   <meta name="keywords" content="GPX editor, GPX online, edit GPX file, GPX waypoint editor, trail running GPX, ultra trail planning, elevation profile, climb categories, Trace de Trail import, Garmin course points, route planner, hiking GPX, free GPX tool">
   <meta name="author" content="David Sedlar">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -21,6 +21,12 @@
   <meta name="color-scheme" content="light">
 
   <link rel="canonical" href="https://gpxr.sedlardavid.cz/">
+
+  <!-- hreflang: English is the canonical/default surface; /cs/ is the
+       Czech twin. Keep in sync with web/cs/index.html and sitemap.xml. -->
+  <link rel="alternate" hreflang="en" href="https://gpxr.sedlardavid.cz/">
+  <link rel="alternate" hreflang="cs" href="https://gpxr.sedlardavid.cz/cs/">
+  <link rel="alternate" hreflang="x-default" href="https://gpxr.sedlardavid.cz/">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -33,6 +39,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="GPXR route editor interface with an elevation profile and annotated trail waypoints">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="cs_CZ">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
@@ -65,7 +72,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": ["WebApplication", "SoftwareApplication"],
     "name": "GPXR",
     "alternateName": "GPXR — GPX Route Editor",
     "url": "https://gpxr.sedlardavid.cz/",
@@ -74,6 +81,14 @@
     "applicationSubCategory": "Route planner",
     "operatingSystem": "Any (browser)",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "softwareVersion": "1.8.0",
+    "author": {
+      "@type": "Person",
+      "name": "David Sedlar",
+      "url": "https://github.com/SedlarDavid",
+      "sameAs": ["https://github.com/SedlarDavid"]
+    },
+    "screenshot": "https://gpxr.sedlardavid.cz/og-image.png",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -182,8 +197,10 @@
 
     <h2>Free and open source</h2>
     <p>
-      GPXR is released under the MIT licence. Tracks never leave your
-      browser — parsing, editing and exporting all happen locally.
+      GPXR is released under the MIT licence — the
+      <a href="https://github.com/SedlarDavid/gpxr">source is on GitHub</a>.
+      Tracks never leave your browser — parsing, editing and exporting all
+      happen locally.
     </p>
   </main>
 
