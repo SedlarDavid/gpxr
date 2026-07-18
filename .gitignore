@@ -57,3 +57,7 @@ app.*.map.json
 # Local tooling (CodeGraph index, Cursor rules)
 .codegraph/
 .cursor/
+
+# Internal working docs (plans, SEO audits) — not for the public repo
+docs/plan/
+docs/seo/
