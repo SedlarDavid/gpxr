@@ -1,0 +1,14 @@
+# Tests tagged `browser` boot widgets or providers that reach
+# `package:web` (localStorage, file pickers). That needs
+# `dart:js_interop`, which does not exist on the Dart VM — and because
+# very_good's test optimizer concatenates every suite into one entry
+# point, a single web-only file otherwise fails the whole VM run.
+#
+# Default runs (`very_good test`) skip them; run the browser suites with
+# `very_good test --platform chrome --tags browser`.
+tags:
+  browser:
+    test_on: browser
+  # Keeps very_good's test optimizer from pulling browser-only suites
+  # into the shared VM entry point, where they fail to compile.
+  skip_very_good_optimization:

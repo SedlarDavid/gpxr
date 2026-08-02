@@ -165,6 +165,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialogEditWaypointTitle => 'Edit Waypoint';
 
   @override
+  String get dialogFillElevationBody =>
+      'This route has no elevation data, so there is no climb profile. GPXR can look up terrain height for each point from a public elevation service (Open-Meteo, Copernicus DEM 90m).';
+
+  @override
+  String get dialogFillElevationConfirm => 'Look up elevation';
+
+  @override
+  String get dialogFillElevationDecline => 'Not now';
+
+  @override
+  String get dialogFillElevationPrivacy =>
+      'The route coordinates will be sent to that third-party service.';
+
+  @override
+  String get dialogFillElevationTitle => 'Add elevation data?';
+
+  @override
   String get dialogImportTraceDeTrailBody =>
       'Trace de Trail\'s downloadable GPX doesn\'t include aid stations or checkpoints. Paste the race page URL to pull them in and snap them onto your track.';
 
@@ -261,6 +278,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get drawerSectionWaypoints => 'Waypoints';
 
   @override
+  String elevationFilledPartial(int filled, int total) {
+    return 'Added elevation to $filled of $total points — the rest hit the service limit, try again later';
+  }
+
+  @override
+  String elevationFilledSummary(int count) {
+    return 'Added elevation to $count points';
+  }
+
+  @override
+  String errorElevationFailed(String error) {
+    return 'Elevation lookup failed: $error';
+  }
+
+  @override
   String errorExportFailed(String error) {
     return 'Failed to export: $error';
   }
@@ -346,6 +378,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String loadingFetchingElevation(int done, int total) {
+    return 'Looking up elevation… $done of $total points';
+  }
 
   @override
   String get loadingFetchingTraceDeTrail =>

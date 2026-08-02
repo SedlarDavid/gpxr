@@ -165,6 +165,23 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dialogEditWaypointTitle => 'Upravit bod';
 
   @override
+  String get dialogFillElevationBody =>
+      'Tato trasa nemá data o nadmořské výšce, takže chybí výškový profil. GPXR může pro každý bod zjistit výšku terénu z veřejné výškové služby (Open-Meteo, Copernicus DEM 90m).';
+
+  @override
+  String get dialogFillElevationConfirm => 'Zjistit převýšení';
+
+  @override
+  String get dialogFillElevationDecline => 'Teď ne';
+
+  @override
+  String get dialogFillElevationPrivacy =>
+      'Souřadnice trasy budou odeslány této službě třetí strany.';
+
+  @override
+  String get dialogFillElevationTitle => 'Doplnit data o převýšení?';
+
+  @override
   String get dialogImportTraceDeTrailBody =>
       'GPX ke stažení z Trace de Trail neobsahuje občerstvovací stanice ani kontrolní body. Vložte URL stránky závodu a my je načteme a přichytíme na vaši trasu.';
 
@@ -258,6 +275,21 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get drawerSectionWaypoints => 'Body';
+
+  @override
+  String elevationFilledPartial(int filled, int total) {
+    return 'Převýšení doplněno u $filled z $total bodů — na zbytek nestačil limit služby, zkuste to později';
+  }
+
+  @override
+  String elevationFilledSummary(int count) {
+    return 'Převýšení doplněno u $count bodů';
+  }
+
+  @override
+  String errorElevationFailed(String error) {
+    return 'Zjištění převýšení selhalo: $error';
+  }
 
   @override
   String errorExportFailed(String error) {
@@ -369,6 +401,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String loadingFetchingElevation(int done, int total) {
+    return 'Zjišťuji převýšení… $done z $total bodů';
+  }
 
   @override
   String get loadingFetchingTraceDeTrail => 'Načítání bodů z Trace de Trail…';

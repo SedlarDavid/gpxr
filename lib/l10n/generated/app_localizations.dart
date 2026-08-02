@@ -374,6 +374,36 @@ abstract class AppLocalizations {
   /// **'Edit Waypoint'**
   String get dialogEditWaypointTitle;
 
+  /// AlertDialog body explaining the elevation backfill offer
+  ///
+  /// In en, this message translates to:
+  /// **'This route has no elevation data, so there is no climb profile. GPXR can look up terrain height for each point from a public elevation service (Open-Meteo, Copernicus DEM 90m).'**
+  String get dialogFillElevationBody;
+
+  /// FilledButton accepting the elevation backfill dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Look up elevation'**
+  String get dialogFillElevationConfirm;
+
+  /// TextButton declining the elevation backfill dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get dialogFillElevationDecline;
+
+  /// Privacy note shown in the elevation backfill dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The route coordinates will be sent to that third-party service.'**
+  String get dialogFillElevationPrivacy;
+
+  /// AlertDialog title offering to backfill missing elevation from a terrain model
+  ///
+  /// In en, this message translates to:
+  /// **'Add elevation data?'**
+  String get dialogFillElevationTitle;
+
   /// AlertDialog body of the manual Trace de Trail import dialog
   ///
   /// In en, this message translates to:
@@ -554,6 +584,24 @@ abstract class AppLocalizations {
   /// **'Waypoints'**
   String get drawerSectionWaypoints;
 
+  /// Snackbar shown when only part of the course could be filled before the elevation service quota ran out
+  ///
+  /// In en, this message translates to:
+  /// **'Added elevation to {filled} of {total} points — the rest hit the service limit, try again later'**
+  String elevationFilledPartial(int filled, int total);
+
+  /// Snackbar confirming how many points gained elevation
+  ///
+  /// In en, this message translates to:
+  /// **'Added elevation to {count} points'**
+  String elevationFilledSummary(int count);
+
+  /// Snackbar shown when the elevation service call fails
+  ///
+  /// In en, this message translates to:
+  /// **'Elevation lookup failed: {error}'**
+  String errorElevationFailed(String error);
+
   /// red SnackBar in GPX export catch block
   ///
   /// In en, this message translates to:
@@ -643,6 +691,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// Progress message while fetching elevation from the DEM service
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up elevation… {done} of {total} points'**
+  String loadingFetchingElevation(int done, int total);
 
   /// blocking loading-dialog text while the network fetch runs
   ///

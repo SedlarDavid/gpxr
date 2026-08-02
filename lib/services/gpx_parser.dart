@@ -30,6 +30,29 @@ class GpxParser {
 
     final routes = gpx.findElements('rte').map(_parseRoute).toList();
 
+    // Some exporters (OCAD/SHOCart map exports, many race organizers,
+    // routing planners) ship the course as `<rte>`/`<rtept>` only, with
+    // no `<trk>` at all. Every consumer downstream — map rendering, the
+    // elevation profile, FIT/TCX export, point editing — walks
+    // `tracks`, so such a file parsed cleanly and then displayed
+    // nothing. Promote routes to tracks when there is no track data so
+    // a route-only GPX behaves exactly like a track-based one.
+    //
+    // The routes are *moved*, not copied: the stats panel adds route
+    // distance on top of track distance, so leaving both in place
+    // reported a 109 km course as 218 km.
+    if (tracks.isEmpty && routes.isNotEmpty) {
+      for (final route in routes) {
+        tracks.add(
+          GpxTrack(
+            name: route.name,
+            segments: [GpxTrackSegment(points: route.points)],
+          ),
+        );
+      }
+      routes.clear();
+    }
+
     return GpxData(
       name: name,
       description: description,

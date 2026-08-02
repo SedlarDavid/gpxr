@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:web/web.dart' as web;
 import '../models/gpx_models.dart';
 import '../services/gpx_parser.dart';
+import '../services/elevation_service.dart';
 import '../services/fit_course_exporter.dart';
 import '../services/tcx_exporter.dart';
 import '../utils/climb_detector.dart';
@@ -223,6 +224,52 @@ class GpxProvider extends ChangeNotifier {
     return _cachedProfile ??= ElevationProfile.fromSegments(
       visibleTracks.map((t) => t.allPoints).toList(),
     );
+  }
+
+  /// True when the loaded course has geometry but no usable elevation
+  /// anywhere — the signature of a route-only or map-exported GPX.
+  /// Drives the offer to backfill heights from a terrain model.
+  bool get needsElevation {
+    if (_data == null) return false;
+    final profile = elevationProfile();
+    return !profile.isEmpty && !profile.hasElevation;
+  }
+
+  /// Backfills missing track-point elevations from a public terrain
+  /// model. Coordinates leave the browser for a third-party DEM host,
+  /// so only call this once the user has explicitly agreed.
+  ///
+  /// Returns a record of how many points gained an elevation value and
+  /// how many were requested, so the caller can tell a complete fill
+  /// from a partial one (the service keeps whatever it resolved before
+  /// hitting the provider's quota).
+  Future<({int filled, int requested})> fillElevationFromTerrain({
+    ElevationService? service,
+    void Function(int done, int total)? onProgress,
+  }) async {
+    if (_data == null) return (filled: 0, requested: 0);
+    final before = _data!.tracks
+        .expand((t) => t.allPoints)
+        .where((p) => p.elevation == null)
+        .length;
+    if (before == 0) return (filled: 0, requested: 0);
+
+    try {
+      await (service ?? ElevationService()).fillMissingElevations(
+        _data!,
+        onProgress: onProgress,
+      );
+    } finally {
+      // Even a throw can leave points filled — the service writes back
+      // whatever it resolved — so always refresh the profile caches.
+      _notifyProfileChanged();
+    }
+
+    final after = _data!.tracks
+        .expand((t) => t.allPoints)
+        .where((p) => p.elevation == null)
+        .length;
+    return (filled: before - after, requested: before);
   }
 
   /// Cached climb list across the current visible profile. Mirrors

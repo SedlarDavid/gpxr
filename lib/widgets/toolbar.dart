@@ -618,6 +618,17 @@ Future<void> _importFile(BuildContext context, GpxProvider provider) async {
         }
       }
     }
+
+    // Route-only and map-exported GPX files carry no <ele> at all,
+    // leaving the profile chart empty. Offer to backfill from a terrain
+    // model — after any waypoint enrichment so the dialogs don't stack.
+    if (!context.mounted) return;
+    if (provider.needsElevation) {
+      final accepted = await _askFillElevation(context);
+      if (accepted == true && context.mounted) {
+        await _fillElevation(context, provider);
+      }
+    }
   } catch (e) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -751,6 +762,103 @@ Future<bool?> _askEnrichFromTraceDeTrail(
       ],
     ),
   );
+}
+
+/// Offers to backfill elevation for a course that has none. Route-only
+/// exports (OCAD/SHOCart and most race organizers) carry geometry but
+/// no `<ele>`, which leaves the profile chart and climb detection with
+/// nothing to show.
+Future<bool?> _askFillElevation(BuildContext context) {
+  final l10n = context.l10n;
+  return showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      title: Text(
+        l10n.dialogFillElevationTitle,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      ),
+      content: SizedBox(
+        width: 440,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.dialogFillElevationBody,
+              style: const TextStyle(fontSize: 13),
+            ),
+            const SizedBox(height: 10),
+            // The lookup sends coordinates off-origin, so say so
+            // plainly before the user opts in.
+            Text(
+              l10n.dialogFillElevationPrivacy,
+              style: const TextStyle(fontSize: 11, color: Color(0xFF6B7280)),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(l10n.dialogFillElevationDecline),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(l10n.dialogFillElevationConfirm),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Runs the terrain lookup behind the shared loading dialog, reporting
+/// batch progress so a 3000-point course doesn't look frozen.
+Future<void> _fillElevation(BuildContext context, GpxProvider provider) async {
+  final l10n = context.l10n;
+  final controller = _LoadingController(context);
+  try {
+    ({int filled, int requested}) result = (filled: 0, requested: 0);
+    await controller.runTask(
+      message: l10n.loadingFetchingElevation(0, 0),
+      task: () async {
+        result = await provider.fillElevationFromTerrain(
+          onProgress: (done, total) {
+            controller.update(l10n.loadingFetchingElevation(done, total));
+          },
+        );
+      },
+    );
+    if (!context.mounted) return;
+    // A quota-limited lookup still fills the batches it managed. Say so
+    // rather than reporting a plain success for a half-filled profile.
+    final partial = result.filled < result.requested;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          partial
+              ? l10n.elevationFilledPartial(result.filled, result.requested)
+              : l10n.elevationFilledSummary(result.filled),
+        ),
+        backgroundColor: partial
+            ? const Color(0xFFF59E0B)
+            : const Color(0xFF22C55E),
+        duration: const Duration(seconds: 4),
+      ),
+    );
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.errorElevationFailed(e.toString())),
+          backgroundColor: const Color(0xFFEF4444),
+        ),
+      );
+    }
+  } finally {
+    controller.dismiss();
+    controller.dispose();
+  }
 }
 
 Future<void> _importTraceDeTrailWaypoints(

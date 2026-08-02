@@ -4,7 +4,7 @@
 
 // The app tree imports package:web (localStorage, file pickers), which
 // only compiles for the browser — run with `--platform chrome`.
-@Tags(['browser'])
+@Tags(['browser', 'skip_very_good_optimization'])
 library;
 
 import 'package:flutter_test/flutter_test.dart';

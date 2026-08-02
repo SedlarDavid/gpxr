@@ -4,7 +4,37 @@ All notable changes to GPXR are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — SEO remediation (build 1.8.0+13)
+## [Unreleased] — route-only GPX + elevation backfill (build 1.8.1+14)
+
+### Added
+- **Route-only GPX import**: GPX files containing only `<rte>` /
+  `<rtept>` and no `<trk>` — how OCAD / SHOCart map exports and many
+  race organizers ship a course — now render. The parser promotes such
+  routes to tracks, so the map, elevation profile, climb/descent
+  detection and FIT/TCX export all work on them. Previously the file
+  parsed without error and the app showed nothing at all.
+- **Terrain elevation backfill**: when an imported course has no `<ele>`
+  data anywhere, GPXR offers to look up each point's terrain height from
+  Open-Meteo (Copernicus DEM 90 m, no API key). The dialog states that
+  the coordinates go to a third-party service before any request is
+  made. Progress is reported per batch; if the service's hourly quota
+  runs out partway, the elevations already resolved are kept and the
+  snackbar reports how many of the requested points were filled.
+
+### Fixed
+- **Doubled distance on route-only files**: the stats panel adds route
+  distance on top of track distance, so a promoted route left in both
+  collections reported a 109 km course as 218 km. Promotion now moves
+  the points instead of copying them.
+
+### Changed
+- `dart_test.yaml`: browser-only suites (anything booting widgets or
+  `GpxProvider`, which reach `package:web`) are tagged `browser` and
+  excluded from VM runs, with `skip_very_good_optimization` so the
+  test optimizer stops pulling them into the shared VM entry point.
+  Run them with `very_good test --platform chrome --tags browser`.
+
+## [1.8.0+13] — SEO remediation
 
 ### Added
 - **Social share image**: `web/og-image.png` (1200×630) — the OG /

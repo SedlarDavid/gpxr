@@ -16,6 +16,12 @@ files never leave your browser. Works on desktop and mobile.
 
 ### Route editing
 - Import and export GPX files
+- **Route-only GPX support**: files that ship the course as `<rte>` /
+  `<rtept>` with no `<trk>` — the usual shape of OCAD / SHOCart map
+  exports and race-organizer downloads — are promoted to a track on
+  import, so they render on the map, get an elevation profile and can
+  be exported to FIT/TCX like any other course. Previously such a file
+  parsed without error and then displayed nothing
 - **Export FIT (Garmin race day)**: download a Garmin Training Center
   FIT course file with every waypoint preserved as a `course_point`
   message. Upload via Garmin Connect → Training → Courses → Import
@@ -69,6 +75,16 @@ files never leave your browser. Works on desktop and mobile.
   to the right course-point icons on your watch
 
 ### Elevation analysis
+- **Terrain elevation backfill**: courses that carry no `<ele>` data at
+  all (route-only exports, hand-drawn tracks) would otherwise have no
+  profile and no climb detection. On import GPXR offers to look up the
+  terrain height of every point from [Open-Meteo](https://open-meteo.com)
+  (Copernicus DEM 90 m, no API key). The route coordinates are sent to
+  that third-party service, which the confirmation dialog states before
+  anything leaves the browser — declining leaves the file untouched.
+  Open-Meteo's free tier caps requests per IP per hour; if the quota
+  runs out mid-course the points already resolved are kept and the app
+  reports how many were filled
 - Interactive elevation profile with hover crosshair synchronised to
   the map
 - Waypoint icons drawn on the profile so you can see aid stations,

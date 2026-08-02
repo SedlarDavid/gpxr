@@ -1,5 +1,4 @@
 {
-  "@@locale": "cs",
   "activityBike": "Kolo",
   "activityTrailRun": "Trailový běh",
   "appTitle": "GPXR - editor GPX tras",
@@ -46,6 +45,26 @@
   "dialogAddWaypointTitle": "Přidat bod",
   "dialogCreateNewButton": "Vytvořit novou",
   "dialogEditWaypointTitle": "Upravit bod",
+  "dialogFillElevationBody": "Tato trasa nemá data o nadmořské výšce, takže chybí výškový profil. GPXR může pro každý bod zjistit výšku terénu z veřejné výškové služby (Open-Meteo, Copernicus DEM 90m).",
+  "@dialogFillElevationBody": {
+    "description": "AlertDialog body explaining the elevation backfill offer"
+  },
+  "dialogFillElevationConfirm": "Zjistit převýšení",
+  "@dialogFillElevationConfirm": {
+    "description": "FilledButton accepting the elevation backfill dialog"
+  },
+  "dialogFillElevationDecline": "Teď ne",
+  "@dialogFillElevationDecline": {
+    "description": "TextButton declining the elevation backfill dialog"
+  },
+  "dialogFillElevationPrivacy": "Souřadnice trasy budou odeslány této službě třetí strany.",
+  "@dialogFillElevationPrivacy": {
+    "description": "Privacy note shown in the elevation backfill dialog"
+  },
+  "dialogFillElevationTitle": "Doplnit data o převýšení?",
+  "@dialogFillElevationTitle": {
+    "description": "AlertDialog title offering to backfill missing elevation from a terrain model"
+  },
   "dialogImportTraceDeTrailBody": "GPX ke stažení z Trace de Trail neobsahuje občerstvovací stanice ani kontrolní body. Vložte URL stránky závodu a my je načteme a přichytíme na vaši trasu.",
   "dialogImportTraceDeTrailTitle": "Import bodů z Trace de Trail",
   "dialogImportWaypointsButton": "Importovat body",
@@ -76,6 +95,36 @@
   "drawerSectionFile": "Soubor",
   "drawerSectionRoute": "Trasa",
   "drawerSectionWaypoints": "Body",
+  "elevationFilledPartial": "Převýšení doplněno u {filled} z {total} bodů — na zbytek nestačil limit služby, zkuste to později",
+  "@elevationFilledPartial": {
+    "description": "Snackbar shown when only part of the course could be filled before the elevation service quota ran out",
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "elevationFilledSummary": "Převýšení doplněno u {count} bodů",
+  "@elevationFilledSummary": {
+    "description": "Snackbar confirming how many points gained elevation",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorElevationFailed": "Zjištění převýšení selhalo: {error}",
+  "@errorElevationFailed": {
+    "description": "Snackbar shown when the elevation service call fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "errorExportFailed": "Export se nezdařil: {error}",
   "errorExportFitFailed": "Export FIT se nezdařil: {error}",
   "errorExportTcxFailed": "Export TCX se nezdařil: {error}",
@@ -91,6 +140,18 @@
   "importWaypointsImported": "{count, plural, one{Importován {count} bod} few{Importovány {count} body} many{Importováno {count} bodu} other{Importováno {count} bodů}}",
   "languageCzech": "Čeština",
   "languageEnglish": "English",
+  "loadingFetchingElevation": "Zjišťuji převýšení… {done} z {total} bodů",
+  "@loadingFetchingElevation": {
+    "description": "Progress message while fetching elevation from the DEM service",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "loadingFetchingTraceDeTrail": "Načítání bodů z Trace de Trail…",
   "loadingGeneric": "Načítání…",
   "loadingMergingFile": "Slučování {fileName}…",

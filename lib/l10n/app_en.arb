@@ -1,5 +1,4 @@
 {
-  "@@locale": "en",
   "activityBike": "Bike",
   "@activityBike": {
     "description": "ActivityType.label rendered in the activity popup menu items and the collapsed toolbar button. Literal is DEFINED in gpx"
@@ -230,6 +229,26 @@
   "@dialogEditWaypointTitle": {
     "description": "dialog title: edit waypoint"
   },
+  "dialogFillElevationBody": "This route has no elevation data, so there is no climb profile. GPXR can look up terrain height for each point from a public elevation service (Open-Meteo, Copernicus DEM 90m).",
+  "@dialogFillElevationBody": {
+    "description": "AlertDialog body explaining the elevation backfill offer"
+  },
+  "dialogFillElevationConfirm": "Look up elevation",
+  "@dialogFillElevationConfirm": {
+    "description": "FilledButton accepting the elevation backfill dialog"
+  },
+  "dialogFillElevationDecline": "Not now",
+  "@dialogFillElevationDecline": {
+    "description": "TextButton declining the elevation backfill dialog"
+  },
+  "dialogFillElevationPrivacy": "The route coordinates will be sent to that third-party service.",
+  "@dialogFillElevationPrivacy": {
+    "description": "Privacy note shown in the elevation backfill dialog"
+  },
+  "dialogFillElevationTitle": "Add elevation data?",
+  "@dialogFillElevationTitle": {
+    "description": "AlertDialog title offering to backfill missing elevation from a terrain model"
+  },
   "dialogImportTraceDeTrailBody": "Trace de Trail's downloadable GPX doesn't include aid stations or checkpoints. Paste the race page URL to pull them in and snap them onto your track.",
   "@dialogImportTraceDeTrailBody": {
     "description": "AlertDialog body of the manual Trace de Trail import dialog"
@@ -356,6 +375,36 @@
   "@drawerSectionWaypoints": {
     "description": "drawer section header above the waypoint actions"
   },
+  "elevationFilledPartial": "Added elevation to {filled} of {total} points — the rest hit the service limit, try again later",
+  "@elevationFilledPartial": {
+    "description": "Snackbar shown when only part of the course could be filled before the elevation service quota ran out",
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "elevationFilledSummary": "Added elevation to {count} points",
+  "@elevationFilledSummary": {
+    "description": "Snackbar confirming how many points gained elevation",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorElevationFailed": "Elevation lookup failed: {error}",
+  "@errorElevationFailed": {
+    "description": "Snackbar shown when the elevation service call fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "errorExportFailed": "Failed to export: {error}",
   "@errorExportFailed": {
     "description": "red SnackBar in GPX export catch block",
@@ -467,6 +516,18 @@
   "languageEnglish": "English",
   "@languageEnglish": {
     "description": "language name, never translated"
+  },
+  "loadingFetchingElevation": "Looking up elevation… {done} of {total} points",
+  "@loadingFetchingElevation": {
+    "description": "Progress message while fetching elevation from the DEM service",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "loadingFetchingTraceDeTrail": "Fetching waypoints from Trace de Trail…",
   "@loadingFetchingTraceDeTrail": {
