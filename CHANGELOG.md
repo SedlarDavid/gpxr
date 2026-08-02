@@ -4,7 +4,7 @@ All notable changes to GPXR are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — route-only GPX + elevation backfill (build 1.8.1+14)
+## [1.8.1] — 2026-08-02
 
 ### Added
 - **Route-only GPX import**: GPX files containing only `<rte>` /
@@ -34,7 +34,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   test optimizer stops pulling them into the shared VM entry point.
   Run them with `very_good test --platform chrome --tags browser`.
 
-## [1.8.0+13] — SEO remediation
+## [1.8.0+13] — 2026-07-18 — SEO remediation
 
 ### Added
 - **Social share image**: `web/og-image.png` (1200×630) — the OG /
