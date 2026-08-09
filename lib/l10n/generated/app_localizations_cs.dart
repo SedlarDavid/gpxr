@@ -873,4 +873,42 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get wptUnnamed => 'Bez názvu';
+
+  @override
+  String get wptAddByPlaceButton => 'Hledat místo';
+
+  @override
+  String get wptAddByPlaceTitle => 'Přidat bod podle místa';
+
+  @override
+  String get wptAddByPlaceHelp =>
+      'Vyhledejte místo nebo bod zájmu podle názvu. Výsledky jsou řazeny podle blízkosti k aktuálnímu výřezu mapy — posuňte mapu pro hledání jinde.';
+
+  @override
+  String get wptAddByPlaceNoKey => 'Hledání míst vyžaduje API klíč Mapy.com';
+
+  @override
+  String get wptPlaceQueryLabel => 'Název místa';
+
+  @override
+  String get wptPlaceQueryHint => 'např. Studánka, rozhledna, parkoviště';
+
+  @override
+  String get wptPlaceNoResults => 'Žádná místa nenalezena — zkuste jiný název';
+
+  @override
+  String wptPlaceSnapped(String km) {
+    return 'Na trase na $km km — přichyceno k trati';
+  }
+
+  @override
+  String wptPlaceOffTrack(String meters, String km) {
+    return '$meters m od trasy (nejbližší bod na $km km). Bod si ponechá skutečnou polohu místa.';
+  }
+
+  @override
+  String get drawerAddByPlace => 'Zadat podle místa…';
+
+  @override
+  String get mapAddByPlace => 'podle místa';
 }

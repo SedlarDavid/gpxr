@@ -62,6 +62,19 @@ files never leave your browser. Works on desktop and mobile.
   along-track distance is persisted, so out-and-back and lollipop
   routes that pass the same point twice still show the correct km
   for every waypoint
+- **Add by place**: search a place or POI by name — "studánka",
+  "rozhledna", "parkoviště" — and pick it from the suggestions
+  (drawer menu → Add by place, the "by place" link on the map's
+  waypoint-mode badge, or the "Search place" button on the empty
+  waypoints state). The waypoint lands on the POI's surveyed
+  coordinates, so it is exact even when the published route was traced
+  badly and its km marks drift by hundreds of metres. Results are
+  ranked near the current map view, so panning the map re-targets the
+  search; each suggestion shows its km along the course, and anything
+  further than the 120 m snap tolerance is flagged with how far off the
+  route it lies and keeps its real position rather than being dragged
+  onto the track. Requires a Mapy.com API key (same one as the outdoor
+  map layer); the entry points are hidden without it
 - **Edit by km**: the waypoint edit dialog exposes the projected
   distance along the track — change the number to slide the waypoint
   along the route, useful when a race brief is updated and an aid

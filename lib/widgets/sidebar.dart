@@ -10,6 +10,7 @@ import '../utils/geo_utils.dart';
 import '../utils/theme.dart';
 import '../utils/waypoint_icons.dart';
 import 'add_waypoint_by_distance_dialog.dart';
+import 'add_waypoint_by_place_dialog.dart';
 import 'elevation_profile_chart.dart';
 import 'profile_detail_view.dart';
 
@@ -1119,13 +1120,42 @@ class WaypointsList extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: hasTrack
-                        ? () =>
-                              showAddWaypointByDistanceDialog(context, provider)
-                        : null,
-                    icon: const Icon(Icons.straighten_rounded, size: 16),
-                    label: Text(context.l10n.wptAddByKmButton),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: hasTrack
+                            ? () => showAddWaypointByDistanceDialog(
+                                context,
+                                provider,
+                              )
+                            : null,
+                        icon: const Icon(Icons.straighten_rounded, size: 16),
+                        label: Text(context.l10n.wptAddByKmButton),
+                      ),
+                      // Anchored to the map viewport when the user has
+                      // moved it, otherwise the middle of the track.
+                      OutlinedButton.icon(
+                        onPressed: hasTrack
+                            ? () {
+                                final anchor = provider.searchAnchor();
+                                if (anchor == null) return;
+                                showAddWaypointByPlaceDialog(
+                                  context,
+                                  provider,
+                                  mapCenter: anchor,
+                                );
+                              }
+                            : null,
+                        icon: const Icon(
+                          Icons.travel_explore_rounded,
+                          size: 16,
+                        ),
+                        label: Text(context.l10n.wptAddByPlaceButton),
+                      ),
+                    ],
                   ),
                 ],
               ),

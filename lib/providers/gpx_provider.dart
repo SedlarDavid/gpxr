@@ -170,6 +170,28 @@ class GpxProvider extends ChangeNotifier {
     null,
   );
 
+  /// Current centre of the map viewport, published by [MapView] on every
+  /// pan so widgets outside the map (toolbar drawer, sidebar) can bias a
+  /// place search toward what the user is looking at.
+  ///
+  /// Deliberately a plain field rather than a notifier or a
+  /// [notifyListeners] call: it changes on every pan frame and is only
+  /// ever read on demand when a dialog opens, so broadcasting it would
+  /// rebuild the tree continuously for no visible benefit.
+  LatLng? mapCenter;
+
+  /// Best available centre to bias a place search toward: the live map
+  /// viewport once the user has moved the map, otherwise the midpoint of
+  /// the loaded track. Returns null when there is neither, which callers
+  /// treat as "cannot search yet".
+  LatLng? searchAnchor() {
+    final center = mapCenter;
+    if (center != null) return center;
+    final profile = elevationProfile();
+    if (profile.isEmpty) return null;
+    return profile.sampleAtDistance(profile.totalDistance / 2).latLng;
+  }
+
   /// Maximum distance (meters) within which a clicked or existing waypoint
   /// is automatically pulled onto the nearest point of the track. Matches
   /// what Garmin Connect typically tolerates when promoting GPX waypoints
@@ -595,6 +617,70 @@ class GpxProvider extends ChangeNotifier {
     );
     _data!.waypoints.add(wpt);
     notifyListeners();
+  }
+
+  /// Projects an arbitrary position onto the current track without
+  /// creating anything. The place-search picker calls this for every
+  /// suggestion so it can show "1.4 km · 320 m off route" beside each
+  /// row, letting the user reject a same-named POI in the wrong valley
+  /// before committing to it.
+  WaypointTrackInfo? trackInfoForPosition(LatLng position) {
+    final profile = elevationProfile();
+    if (profile.isEmpty) return null;
+    final nearest = profile.nearestOnTrack(position);
+    if (nearest == null) return null;
+    return WaypointTrackInfo(
+      distance: nearest.distance,
+      offsetMeters: nearest.distanceToLineMeters,
+      onTrack: nearest.distanceToLineMeters <= snapTolerance,
+    );
+  }
+
+  /// Adds a waypoint for a place picked out of the search results.
+  ///
+  /// Places within [snapTolerance] of the track are pulled onto the
+  /// polyline so the waypoint carries a track distance and can be
+  /// promoted to a Garmin course point on export. A place further away
+  /// is deliberately kept at its surveyed coordinates instead of being
+  /// dragged onto the route: a spring 400 m off the trail is genuinely
+  /// 400 m off the trail, and moving it would invent a location that
+  /// does not exist. The picker warns before this happens.
+  ///
+  /// Returns the created waypoint so the caller can select and reveal
+  /// it on the map.
+  GpxWaypoint? addWaypointAtPlace(
+    LatLng position, {
+    required String name,
+    WaypointType? type,
+    String? cutoff,
+    String? description,
+  }) {
+    if (_data == null) return null;
+    final profile = elevationProfile();
+    LatLng resolved = position;
+    double? elevation;
+    double? trackDistance;
+    if (!profile.isEmpty) {
+      final nearest = profile.nearestOnTrack(position);
+      if (nearest != null && nearest.distanceToLineMeters <= snapTolerance) {
+        resolved = nearest.latLng;
+        elevation = profile.sampleAtDistance(nearest.distance).elevation;
+        trackDistance = nearest.distance;
+      }
+    }
+    final resolvedType = type ?? _selectedWaypointType;
+    final wpt = GpxWaypoint(
+      latLng: resolved,
+      elevation: elevation,
+      name: name,
+      type: resolvedType,
+      cutoff: cutoff,
+      description: description,
+      trackDistance: trackDistance,
+    );
+    _data!.waypoints.add(wpt);
+    notifyListeners();
+    return wpt;
   }
 
   /// Walks the climb detector over the current track and creates a Summit

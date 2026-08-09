@@ -1168,5 +1168,65 @@
   "wptUnnamed": "Unnamed",
   "@wptUnnamed": {
     "description": "fallback waypoint name in waypoint tile when name is null"
+  },
+  "wptAddByPlaceButton": "Search place",
+  "@wptAddByPlaceButton": {
+    "description": "Button label opening the add-waypoint-by-place-search dialog"
+  },
+  "wptAddByPlaceTitle": "Add waypoint by place",
+  "@wptAddByPlaceTitle": {
+    "description": "AlertDialog title; same wording as the drawer menu entry that opens this dialog"
+  },
+  "wptAddByPlaceHelp": "Search a place or POI by name. Results are ranked near the current map view — pan the map to search elsewhere.",
+  "@wptAddByPlaceHelp": {
+    "description": "Help text at the top of the place-search dialog explaining proximity bias"
+  },
+  "wptAddByPlaceNoKey": "Place search needs a Mapy.com API key",
+  "@wptAddByPlaceNoKey": {
+    "description": "Warning SnackBar shown when MAPY_API_KEY is missing so search cannot run"
+  },
+  "wptPlaceQueryLabel": "Place name",
+  "@wptPlaceQueryLabel": {
+    "description": "TextField label for the place-search query input"
+  },
+  "wptPlaceQueryHint": "e.g. Studánka, rozhledna, parking",
+  "@wptPlaceQueryHint": {
+    "description": "TextField hint showing example POI queries"
+  },
+  "wptPlaceNoResults": "No places found — try a different name",
+  "@wptPlaceNoResults": {
+    "description": "Shown when the suggest API returns an empty list for a non-empty query"
+  },
+  "wptPlaceSnapped": "On route at {km} km — snapped to the track",
+  "@wptPlaceSnapped": {
+    "description": "Confirmation line when the picked place lies within snap tolerance of the track",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "12.40"
+      }
+    }
+  },
+  "wptPlaceOffTrack": "{meters} m off the route (nearest point at {km} km). The waypoint keeps the real position of the place.",
+  "@wptPlaceOffTrack": {
+    "description": "Warning shown when the picked place lies beyond snap tolerance from the track",
+    "placeholders": {
+      "meters": {
+        "type": "String",
+        "example": "320"
+      },
+      "km": {
+        "type": "String",
+        "example": "12.40"
+      }
+    }
+  },
+  "drawerAddByPlace": "Add by place…",
+  "@drawerAddByPlace": {
+    "description": "Drawer menu entry opening the add-waypoint-by-place-search dialog"
+  },
+  "mapAddByPlace": "by place",
+  "@mapAddByPlace": {
+    "description": "Compact inline label on the map's waypoint-mode badge opening place search"
   }
 }

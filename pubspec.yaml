@@ -1,7 +1,7 @@
 name: gpxr
 description: "A lightweight GPX route editor for the web."
 publish_to: 'none'
-version: 1.8.1+14
+version: 1.9.0+15
 
 environment:
   sdk: ^3.11.1
