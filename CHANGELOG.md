@@ -4,6 +4,32 @@ All notable changes to GPXR are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] — 2026-08-09
+
+### Added
+- **Add waypoint by place search**: a third way to place a waypoint,
+  alongside clicking the map and entering a km. Type a place or POI name
+  ("studánka", "rozhledna", "parkoviště"), pick it from Mapy.com's
+  suggestions, and the waypoint lands on that place's surveyed
+  coordinates. This is the accurate option when a race brief's distances
+  cannot be trusted: adding by km follows the organizer's figure, which
+  drifts by hundreds of metres whenever the published route was traced
+  sloppily, while a searched POI is exact and GPXR derives the km from
+  the track instead.
+  - Results are biased toward the current map viewport, so panning the
+    map re-targets the search — the same word returns springs in the
+    Šumava or in Prague depending on where you are looking.
+  - Each suggestion shows its distance along the course, or how far off
+    the route it lies. Places within the 120 m snap tolerance are pulled
+    onto the track and carry a track distance (so they still export as
+    Garmin course points); places beyond it keep their real coordinates
+    and are flagged with an explicit off-route warning, rather than
+    being dragged onto a spot that does not exist.
+  - Reachable from the drawer menu (Add by place), the map's
+    waypoint-mode badge, and the empty waypoints state.
+  - Uses the existing `MAPY_API_KEY` — no new credential. The entry
+    points are hidden when no key is configured.
+
 ## [1.8.1] — 2026-08-02
 
 ### Added

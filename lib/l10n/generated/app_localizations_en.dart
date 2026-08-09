@@ -843,4 +843,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wptUnnamed => 'Unnamed';
+
+  @override
+  String get wptAddByPlaceButton => 'Search place';
+
+  @override
+  String get wptAddByPlaceTitle => 'Add waypoint by place';
+
+  @override
+  String get wptAddByPlaceHelp =>
+      'Search a place or POI by name. Results are ranked near the current map view — pan the map to search elsewhere.';
+
+  @override
+  String get wptAddByPlaceNoKey => 'Place search needs a Mapy.com API key';
+
+  @override
+  String get wptPlaceQueryLabel => 'Place name';
+
+  @override
+  String get wptPlaceQueryHint => 'e.g. Studánka, rozhledna, parking';
+
+  @override
+  String get wptPlaceNoResults => 'No places found — try a different name';
+
+  @override
+  String wptPlaceSnapped(String km) {
+    return 'On route at $km km — snapped to the track';
+  }
+
+  @override
+  String wptPlaceOffTrack(String meters, String km) {
+    return '$meters m off the route (nearest point at $km km). The waypoint keeps the real position of the place.';
+  }
+
+  @override
+  String get drawerAddByPlace => 'Add by place…';
+
+  @override
+  String get mapAddByPlace => 'by place';
 }

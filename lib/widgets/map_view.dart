@@ -16,6 +16,7 @@ import '../utils/geo_utils.dart';
 import '../utils/theme.dart';
 import '../utils/waypoint_icons.dart';
 import 'add_waypoint_by_distance_dialog.dart';
+import 'add_waypoint_by_place_dialog.dart';
 
 class MapView extends StatefulWidget {
   const MapView({super.key});
@@ -422,9 +423,12 @@ class _MapViewState extends State<MapView> {
                       ? GeoUtils.fitZoom(allPoints)
                       : 5,
                   onTap: _handleMapTap,
-                  onPositionChanged: (_, _) {
+                  onPositionChanged: (camera, _) {
                     _invalidateScreenCache();
                     _clearHover(provider);
+                    // Publish the viewport centre so the place-search
+                    // dialog can bias results to what the user sees.
+                    provider.mapCenter = camera.center;
                   },
                   interactionOptions: const InteractionOptions(
                     flags:
@@ -695,6 +699,42 @@ class _MapViewState extends State<MapView> {
                                     const SizedBox(width: 4),
                                     Text(
                                       l10n.mapAddByKm,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppTheme.primaryColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            InkWell(
+                              onTap: () => showAddWaypointByPlaceDialog(
+                                context,
+                                provider,
+                                // The map is on screen, so its camera is
+                                // the most accurate anchor available.
+                                mapCenter: _mapController.camera.center,
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.travel_explore_rounded,
+                                      size: 14,
+                                      color: AppTheme.primaryColor,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      l10n.mapAddByPlace,
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,

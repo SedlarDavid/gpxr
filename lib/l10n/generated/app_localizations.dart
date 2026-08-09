@@ -1465,6 +1465,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unnamed'**
   String get wptUnnamed;
+
+  /// Button label opening the add-waypoint-by-place-search dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Search place'**
+  String get wptAddByPlaceButton;
+
+  /// AlertDialog title; same wording as the drawer menu entry that opens this dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add waypoint by place'**
+  String get wptAddByPlaceTitle;
+
+  /// Help text at the top of the place-search dialog explaining proximity bias
+  ///
+  /// In en, this message translates to:
+  /// **'Search a place or POI by name. Results are ranked near the current map view — pan the map to search elsewhere.'**
+  String get wptAddByPlaceHelp;
+
+  /// Warning SnackBar shown when MAPY_API_KEY is missing so search cannot run
+  ///
+  /// In en, this message translates to:
+  /// **'Place search needs a Mapy.com API key'**
+  String get wptAddByPlaceNoKey;
+
+  /// TextField label for the place-search query input
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get wptPlaceQueryLabel;
+
+  /// TextField hint showing example POI queries
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Studánka, rozhledna, parking'**
+  String get wptPlaceQueryHint;
+
+  /// Shown when the suggest API returns an empty list for a non-empty query
+  ///
+  /// In en, this message translates to:
+  /// **'No places found — try a different name'**
+  String get wptPlaceNoResults;
+
+  /// Confirmation line when the picked place lies within snap tolerance of the track
+  ///
+  /// In en, this message translates to:
+  /// **'On route at {km} km — snapped to the track'**
+  String wptPlaceSnapped(String km);
+
+  /// Warning shown when the picked place lies beyond snap tolerance from the track
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m off the route (nearest point at {km} km). The waypoint keeps the real position of the place.'**
+  String wptPlaceOffTrack(String meters, String km);
+
+  /// Drawer menu entry opening the add-waypoint-by-place-search dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add by place…'**
+  String get drawerAddByPlace;
+
+  /// Compact inline label on the map's waypoint-mode badge opening place search
+  ///
+  /// In en, this message translates to:
+  /// **'by place'**
+  String get mapAddByPlace;
 }
 
 class _AppLocalizationsDelegate

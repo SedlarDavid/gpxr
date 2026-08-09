@@ -13,6 +13,7 @@ import '../services/tracedetrail_importer.dart';
 import '../utils/app_locale.dart';
 import '../utils/theme.dart';
 import 'add_waypoint_by_distance_dialog.dart';
+import 'add_waypoint_by_place_dialog.dart';
 
 /// Width below which edit-mode toggles drop their text labels and stay
 /// icon-only. The toolbar middle row is always horizontally scrollable
@@ -354,6 +355,14 @@ class GpxDrawer extends StatelessWidget {
                             ),
                           ),
                           _DrawerItem(
+                            icon: Icons.travel_explore_rounded,
+                            label: l10n.drawerAddByPlace,
+                            enabled: hasData,
+                            onTap: () => run(
+                              (ctx) => _addWaypointByPlace(ctx, provider),
+                            ),
+                          ),
+                          _DrawerItem(
                             icon: Icons.landscape_rounded,
                             label: l10n.drawerAutoCreateFromClimbs,
                             enabled: hasData,
@@ -487,6 +496,27 @@ class _DrawerItem extends StatelessWidget {
       visualDensity: VisualDensity.compact,
     );
   }
+}
+
+/// Opens the place-search dialog, anchored to whatever the map is
+/// currently showing. Without a track (or a map that has never been
+/// panned) there is nothing to anchor to, so we say so instead of
+/// searching the whole planet.
+Future<void> _addWaypointByPlace(
+  BuildContext context,
+  GpxProvider provider,
+) async {
+  final anchor = provider.searchAnchor();
+  if (anchor == null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(context.l10n.wptAddByKmNoTrack),
+        backgroundColor: const Color(0xFFF59E0B),
+      ),
+    );
+    return;
+  }
+  await showAddWaypointByPlaceDialog(context, provider, mapCenter: anchor);
 }
 
 Future<void> _autoWaypointsFromClimbs(

@@ -279,5 +279,65 @@
   "wptTypeStart": "Start",
   "wptTypeSummit": "Vrchol",
   "wptTypeWater": "Voda",
-  "wptUnnamed": "Bez názvu"
+  "wptUnnamed": "Bez názvu",
+  "wptAddByPlaceButton": "Hledat místo",
+  "@wptAddByPlaceButton": {
+    "description": "Button label opening the add-waypoint-by-place-search dialog"
+  },
+  "wptAddByPlaceTitle": "Přidat bod podle místa",
+  "@wptAddByPlaceTitle": {
+    "description": "AlertDialog title; same wording as the drawer menu entry that opens this dialog"
+  },
+  "wptAddByPlaceHelp": "Vyhledejte místo nebo bod zájmu podle názvu. Výsledky jsou řazeny podle blízkosti k aktuálnímu výřezu mapy — posuňte mapu pro hledání jinde.",
+  "@wptAddByPlaceHelp": {
+    "description": "Help text at the top of the place-search dialog explaining proximity bias"
+  },
+  "wptAddByPlaceNoKey": "Hledání míst vyžaduje API klíč Mapy.com",
+  "@wptAddByPlaceNoKey": {
+    "description": "Warning SnackBar shown when MAPY_API_KEY is missing so search cannot run"
+  },
+  "wptPlaceQueryLabel": "Název místa",
+  "@wptPlaceQueryLabel": {
+    "description": "TextField label for the place-search query input"
+  },
+  "wptPlaceQueryHint": "např. Studánka, rozhledna, parkoviště",
+  "@wptPlaceQueryHint": {
+    "description": "TextField hint showing example POI queries"
+  },
+  "wptPlaceNoResults": "Žádná místa nenalezena — zkuste jiný název",
+  "@wptPlaceNoResults": {
+    "description": "Shown when the suggest API returns an empty list for a non-empty query"
+  },
+  "wptPlaceSnapped": "Na trase na {km} km — přichyceno k trati",
+  "@wptPlaceSnapped": {
+    "description": "Confirmation line when the picked place lies within snap tolerance of the track",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "12.40"
+      }
+    }
+  },
+  "wptPlaceOffTrack": "{meters} m od trasy (nejbližší bod na {km} km). Bod si ponechá skutečnou polohu místa.",
+  "@wptPlaceOffTrack": {
+    "description": "Warning shown when the picked place lies beyond snap tolerance from the track",
+    "placeholders": {
+      "meters": {
+        "type": "String",
+        "example": "320"
+      },
+      "km": {
+        "type": "String",
+        "example": "12.40"
+      }
+    }
+  },
+  "drawerAddByPlace": "Zadat podle místa…",
+  "@drawerAddByPlace": {
+    "description": "Drawer menu entry opening the add-waypoint-by-place-search dialog"
+  },
+  "mapAddByPlace": "podle místa",
+  "@mapAddByPlace": {
+    "description": "Compact inline label on the map's waypoint-mode badge opening place search"
+  }
 }
